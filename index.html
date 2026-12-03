@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitudes LIPU</title>
+<meta name="theme-color" content="#1f6b3f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#1f6b3f;--verde2:#2f8a55;--verdeC:#e6f2ea;--bg:#f3f5f2;--card:#fff;--ink:#17211b;--mut:#5f6b63;--line:#dde3dd;
+--ambar:#b7791f;--ambarC:#fdf3e1;--rojo:#c53030;--rojoC:#fdeaea;--azul:#2b6cb0;--azulC:#e8f0fb;--morado:#6b46c1;--moradoC:#f0ebfb;--teal:#0f7f7a;--tealC:#e2f5f4;--gris:#6b7280;--grisC:#eef0f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--verde)}
+.top{position:sticky;top:0;z-index:20;background:var(--verde);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-right:auto;cursor:pointer;background:none;border:0;color:#fff;padding:0}
+.marca svg{flex:none}
+.marca small{display:block;font-weight:500;font-size:12px;opacity:.8;line-height:1}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+.nav button.on{background:#fff;color:var(--verde)}
+.demo{background:#fff8e6;border-bottom:1px solid #f0dca8;font-size:14px}
+.demo .in{max-width:1180px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.demo b{color:#8a5a00}
+.demo button{background:#fff;border:1px solid #e2c77d;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
+.demo .reloj{font-variant-numeric:tabular-nums;color:#6b4e00}
+main{max-width:1180px;margin:auto;padding:20px 16px 60px}
+.vista{display:none}.vista.on{display:block;animation:ap .25s ease}
+@keyframes ap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vista.on{animation:none}}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:21px;margin:0 0 12px;line-height:1.2}
+h3{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.col{max-width:680px;margin:auto}
+.inicio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.big{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;transition:border-color .15s,transform .15s}
+.big:hover,.big:focus-visible{border-color:var(--verde2);transform:translateY(-2px)}
+.big .ic{width:48px;height:48px;border-radius:12px;background:var(--verdeC);display:grid;place-items:center;color:var(--verde)}
+.big b{font-size:20px}.big span{color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .ilus{display:none}}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+label .op{font-weight:400;color:var(--mut)}
+input[type=text],input[type=email],input[type=password],input[type=date],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;font-size:16px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde2);box-shadow:0 0 0 3px rgba(47,138,85,.18)}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;min-height:46px;background:var(--verde);color:#fff;font-size:15px}
+.btn:hover{background:var(--verde2)}
+.btn:focus-visible,button:focus-visible{outline:3px solid #9ad4b0;outline-offset:2px}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sec:hover{border-color:var(--verde2)}
+.btn.rojo{background:var(--rojo)}.btn.ambar{background:var(--ambar)}
+.btn:disabled{opacity:.55;cursor:wait}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pasos{display:flex;gap:6px;margin:0 0 18px}
+.pasos i{height:6px;flex:1;border-radius:3px;background:var(--line)}.pasos i.on{background:var(--verde2)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.cat{border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.cat:hover,.cat.on{border-color:var(--verde2);background:var(--verdeC)}
+.cat b{font-size:17px}.cat span{color:var(--mut);font-size:14px}
+.nota{border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+.nota.amb{background:var(--ambarC);border:1px solid #f1d5a2}
+.nota.roj{background:var(--rojoC);border:1px solid #f3b9b9}
+.nota.ver{background:var(--verdeC);border:1px solid #b9dcc6}
+.nota.azu{background:var(--azulC);border:1px solid #bcd3f1}
+.sino{display:flex;gap:10px;flex-wrap:wrap}
+.sino button{flex:1;min-width:120px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;min-height:46px}
+.sino button.on{border-color:var(--verde2);background:var(--verdeC)}
+.sino button.on.r{border-color:var(--rojo);background:var(--rojoC);color:var(--rojo)}
+.fotos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fotos figure{margin:0;position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#eee}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos figure button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1}
+.subir{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed #b9c4bb;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;background:#fff;min-height:46px}
+.subir input{display:none}
+.exito{text-align:center;padding:30px 18px}
+.exito .num{font-size:clamp(36px,8vw,56px);font-weight:800;letter-spacing:.02em;color:var(--verde);margin:6px 0;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.e-PENDIENTE_ACEPTACION{background:var(--ambarC);color:#8a5a00}
+.e-SIN_RESPONSABLE{background:var(--rojoC);color:var(--rojo)}
+.e-ACEPTADO{background:var(--azulC);color:var(--azul)}
+.e-INFO_REQUERIDA{background:var(--moradoC);color:var(--morado)}
+.e-EN_PROCESO{background:var(--verdeC);color:var(--verde)}
+.e-EN_ESPERA_EXTERNA{background:#e9eef5;color:#3d5a80}
+.e-PENDIENTE_CONFIRMACION{background:var(--tealC);color:var(--teal)}
+.e-CERRADO_CONFIRMADO{background:#d9eee0;color:#14532d}
+.e-CERRADO_SIN_CONFIRMACION{background:var(--grisC);color:var(--gris)}
+.flag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;margin-left:4px;white-space:nowrap}
+.f-venc{background:var(--rojo);color:#fff}.f-crit{background:#7b1d1d;color:#fff}.f-ries{background:#f6ad55;color:#4a2800}.f-pau{background:var(--grisC);color:var(--gris)}
+.stepper{display:flex;gap:4px;margin:16px 0 6px}
+.stepper div{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.stepper div i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.stepper div.on i{background:var(--verde2)}.stepper div.on{color:var(--ink);font-weight:600}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:14px 0}
+.datos div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.datos small{display:block;color:var(--mut);font-size:12.5px}
+.datos b{font-size:15px;overflow-wrap:anywhere}
+.linea{list-style:none;padding:0;margin:10px 0 0;border-left:2px solid var(--line)}
+.linea li{position:relative;padding:0 0 14px 16px}
+.linea li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--verde2);border:2px solid #fff}
+.linea time{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.linea b{display:block;font-size:14.5px}.linea span{font-size:14px;color:#3b463f;white-space:pre-wrap;overflow-wrap:anywhere}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;text-align:left;min-height:44px}
+.chip b{display:block;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}.chip span{font-size:12.5px;color:var(--mut)}
+.chip.on{border-color:var(--verde2);background:var(--verdeC)}
+.chip.alerta b{color:var(--rojo)}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
+.filtros label{margin:0 0 4px;font-size:12.5px;color:var(--mut)}
+@media(max-width:760px){.filtros{grid-template-columns:1fr 1fr}.filtros .q{grid-column:1/-1}}
+.lista{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:110px minmax(0,1.6fr) minmax(0,1fr) 150px 130px;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%}
+.it:hover{border-color:var(--verde2)}
+.it .fo{font-weight:800;font-variant-numeric:tabular-nums}
+.it small{display:block;color:var(--mut);font-size:13px}
+.it .pl{font-size:13.5px;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:860px){.it{grid-template-columns:minmax(0,1fr);gap:6px}.it>div:first-child{display:flex;gap:10px;align-items:baseline}.it .c3{display:none}.it .pl{text-align:left}}
+.it .fo{white-space:nowrap}
+.vacio{text-align:center;color:var(--mut);padding:40px 10px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,20,14,.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.modal.on{display:flex}
+.modal .card{width:100%;max-width:760px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:20px}
+.pnl{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:#fbfcfb}
+.pnl h3{display:flex;align-items:center;gap:8px}
+.galeria{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.galeria a{display:block;width:96px;height:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#eee;font-size:12px;color:var(--mut);text-decoration:none}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(26px,3.5vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:13.5px}
+.kpi.prin{background:var(--verde);color:#fff;border-color:var(--verde)}.kpi.prin span{color:#d6efe0}
+.kpi.mal b{color:var(--rojo)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barra{height:10px;background:var(--grisC);border-radius:5px;overflow:hidden;min-width:80px}
+.barra i{display:block;height:100%;background:var(--verde2)}
+.barra.bajo i{background:var(--ambar)}.barra.malo i{background:var(--rojo)}
+.scroll{overflow-x:auto}
+.estados{display:flex;flex-direction:column;gap:8px}
+.estados div{display:grid;grid-template-columns:230px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+@media(max-width:600px){.estados div{grid-template-columns:1fr 40px}.estados div .barra{grid-column:1/-1;grid-row:2}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17211b;color:#fff;padding:12px 18px;border-radius:10px;z-index:60;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none}
+.toast.on{display:block}.toast.err{background:var(--rojo)}
+.cargando{position:fixed;top:0;left:0;height:3px;background:#9ad4b0;z-index:70;width:0;transition:width .3s}
+.cargando.on{width:80%;transition:width 4s ease-out}
+.cab{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cab>div:first-child{margin-right:auto}
+.correo{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:13.5px;background:#fff}
+.correo .meta{color:var(--mut);font-size:12.5px}
+.oculto{display:none!important}
+.ac{position:relative}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1.5px solid var(--verde2);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);overflow:hidden;display:none;max-height:340px;overflow-y:auto}
+.sug.on{display:block}
+.sug button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:#fff;padding:12px 14px;cursor:pointer;min-height:46px;border-bottom:1px solid var(--line);font-size:15px}
+.sug button:last-child{border-bottom:0}
+.sug button b{font-variant-numeric:tabular-nums;min-width:64px}
+.sug button.on,.sug button:hover{background:var(--verdeC)}
+.sug .nada{padding:12px 14px;color:var(--mut);font-size:14px}
+.ok-hc{font-size:13px;color:var(--verde);margin-top:6px}.no-hc{font-size:13px;color:#8a5a00;margin-top:6px}
+input[readonly]{background:var(--verdeC);border-color:#b9dcc6}
+.mis{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.mi{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;width:100%}
+.mi:hover{border-color:var(--verde2)}
+.mi .fo{font-weight:800;font-variant-numeric:tabular-nums}
+.mi small{color:var(--mut);font-size:13.5px}
+.mi .tu{font-size:13.5px;font-weight:700;color:var(--morado)}
+</style>
+</head>
+<body>
+<div class="cargando" id="carga"></div>
+<header class="top"><div class="in">
+  <button class="marca" type="button" data-ir="inicio" aria-label="Ir al inicio">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fff"/><path d="M8 24h20M10 24V14l8-5 8 5v10" fill="none" stroke="#1f6b3f" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 24v-5h6v5" fill="none" stroke="#2f8a55" stroke-width="2.6"/></svg>
+    <span>Solicitudes LIPU<small>Atención a operadores</small></span>
+  </button>
+  <nav class="nav">
+    <button type="button" data-ir="crear">Crear</button>
+    <button type="button" data-ir="consultar">Mis reportes</button>
+    <button type="button" data-ir="personal">Personal</button>
+  </nav>
+</div></header>
+<div class="demo oculto" id="demo"><div class="in">
+  <b>Modo demostración</b><span>Los datos viven solo en este navegador.</span>
+  <span class="reloj" id="relojDemo"></span>
+  <button type="button" id="dUsuarios">Usuarios de prueba</button>
+  <button type="button" data-adelanta="1">Adelantar 1 h</button>
+  <button type="button" data-adelanta="12">Adelantar 12 h</button>
+  <button type="button" id="dCorreos">Correos enviados (<span id="nCorreos">0</span>)</button>
+  <button type="button" id="dReset">Reiniciar demo</button>
+</div></div>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="vista on" id="v-inicio">
+  <div class="hero">
+    <div>
+      <h1>¿En qué te ayudamos hoy?</h1>
+      <p class="sub">Levanta una solicitud para Mantenimiento, Seguridad Vial, Combustibles, Operaciones, Recursos Humanos o Psicología, y sigue su avance con tu nómina.</p>
+      <div class="inicio">
+        <button class="big" type="button" data-ir="crear">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+          <b>Crear solicitud</b><span>Reporta un problema y recibe tu folio</span>
+        </button>
+        <button class="big" type="button" data-ir="consultar">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+          <b>Mis reportes</b><span>Con tu nómina ves todos tus reportes y su estatus</span>
+        </button>
+      </div>
+    </div>
+    <div class="ilus" aria-hidden="true">
+      <svg viewBox="0 0 420 300">
+        <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6f2ea"/><stop offset="1" stop-color="#cfe6d7"/></linearGradient></defs>
+        <rect x="0" y="0" width="420" height="300" rx="22" fill="url(#g1)"/>
+        <path d="M0 232h420v68H0z" fill="#b8d7c3"/><path d="M0 250h420" stroke="#fff" stroke-width="4" stroke-dasharray="26 18"/>
+        <g transform="translate(60 128)">
+          <rect x="0" y="0" width="236" height="96" rx="14" fill="#1f6b3f"/><rect x="0" y="70" width="236" height="26" rx="0" fill="#174f2f"/>
+          <rect x="14" y="16" width="34" height="30" rx="5" fill="#d8efe1"/><rect x="56" y="16" width="34" height="30" rx="5" fill="#d8efe1"/><rect x="98" y="16" width="34" height="30" rx="5" fill="#d8efe1"/><rect x="140" y="16" width="34" height="30" rx="5" fill="#d8efe1"/>
+          <path d="M184 12h40a6 6 0 0 1 6 6v40h-46z" fill="#d8efe1"/><rect x="0" y="54" width="236" height="6" fill="#f6c453"/>
+          <circle cx="52" cy="100" r="18" fill="#22302a"/><circle cx="52" cy="100" r="7" fill="#9aa7a0"/><circle cx="190" cy="100" r="18" fill="#22302a"/><circle cx="190" cy="100" r="7" fill="#9aa7a0"/>
+        </g>
+        <g transform="translate(286 34)">
+          <rect x="0" y="0" width="104" height="128" rx="14" fill="#fff" stroke="#9cc9ad" stroke-width="2"/>
+          <rect x="16" y="18" width="52" height="10" rx="5" fill="#1f6b3f"/><rect x="16" y="40" width="72" height="7" rx="3.5" fill="#cfe0d5"/><rect x="16" y="56" width="60" height="7" rx="3.5" fill="#cfe0d5"/>
+          <circle cx="30" cy="96" r="13" fill="#2f8a55"/><path d="M24 96l4.5 4.5L37 91" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="50" y="90" width="38" height="12" rx="6" fill="#f6c453"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREAR ============ -->
+<section class="vista" id="v-crear"><div class="col">
+  <div class="pasos" id="pasos"><i></i><i></i><i></i></div>
+  <!-- paso 1 -->
+  <div class="card" id="c1">
+    <h2>Antes de empezar</h2>
+    <p>¿Ya le informaste a tu coordinador sobre este problema?</p>
+    <div class="sino"><button type="button" data-coord="SI">Sí, ya le informé</button><button type="button" data-coord="NO">Todavía no</button></div>
+    <div id="recoCoord" class="oculto">
+      <div class="nota amb"><b>Te recomendamos avisarle primero.</b> Tu coordinador puede resolver algunas cosas de inmediato o darle prioridad a tu solicitud.</div>
+      <div class="acciones"><button class="btn" type="button" id="seguirSin">Continuar de todos modos</button><button class="btn sec" type="button" data-ir="inicio">Le aviso y vuelvo después</button></div>
+    </div>
+  </div>
+  <!-- paso 2 -->
+  <div class="card oculto" id="c2">
+    <h2>¿Qué tipo de solicitud es?</h2>
+    <p class="sub">El tiempo es el plazo máximo para darte una solución.</p>
+    <div class="cats" id="cats"></div>
+    <div class="acciones"><button class="btn sec" type="button" data-paso="1">Atrás</button></div>
+  </div>
+  <!-- paso 3 -->
+  <form class="card oculto" id="c3" novalidate>
+    <h2 id="t3">Datos de la solicitud</h2>
+    <div class="fila">
+      <div><label for="fNomina">Número de nómina</label><div class="ac"><input type="text" id="fNomina" inputmode="numeric" autocomplete="off" placeholder="Escribe tu nómina" required></div><div id="hcMsg"></div></div>
+      <div><label for="fNombre">Nombre</label><input type="text" id="fNombre" readonly required placeholder="Se llena con tu nómina"></div>
+    </div>
+    <div class="fila">
+      <div><label for="fUnidad">Unidad (número económico)</label><input type="text" id="fUnidad" autocomplete="off" required></div>
+      <div><label for="fPlanta">Planta</label><select id="fPlanta" required></select></div>
+    </div>
+    <label for="fDesc">Describe el problema</label>
+    <textarea id="fDesc" required placeholder="¿Qué pasa, desde cuándo y dónde?"></textarea>
+    <label>Evidencia <span class="op">(hasta 3 fotos)</span></label>
+    <label class="subir"><input type="file" id="fFotos" accept="image/*" multiple>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tomar o elegir fotos</label>
+    <div class="fotos" id="prevFotos"></div>
+    <label>¿Hay un riesgo de seguridad inmediato?</label>
+    <p class="sub" style="margin:0 0 8px;font-size:14px">Por ejemplo: frenos, llantas, dirección, fuga, accidente o una unidad que no es segura para circular.</p>
+    <div class="sino"><button type="button" data-riesgo="NO" class="on">No</button><button type="button" data-riesgo="SI">Sí, hay riesgo</button></div>
+    <div id="avisoRiesgo" class="nota roj oculto">Si alguien está en peligro, llama de inmediato a tu coordinador o a Operaciones. Al enviar, el sistema también les avisa.</div>
+    <div class="acciones"><button class="btn sec" type="button" data-paso="2">Atrás</button><button class="btn" type="submit" id="enviar">Enviar solicitud</button></div>
+  </form>
+  <!-- éxito -->
+  <div class="card exito oculto" id="c4">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6f2ea"/><path d="M20 33l8 8 16-17" fill="none" stroke="#1f6b3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="exTit">Solicitud registrada</h2>
+    <div>Tu folio es</div>
+    <div class="num" id="exFolio"></div>
+    <p id="exTxt" class="sub"></p>
+    <div class="acciones" style="justify-content:center"><button class="btn" type="button" id="exCopiar">Copiar folio</button><button class="btn sec" type="button" id="exVer">Ver mis reportes</button><button class="btn sec" type="button" id="exOtra">Crear otra</button></div>
+  </div>
+</div></section>
+
+<!-- ============ CONSULTAR ============ -->
+<section class="vista" id="v-consultar"><div class="col">
+  <form class="card" id="fCons" novalidate>
+    <h2>Mis reportes</h2>
+    <p class="sub" style="margin:0">Escribe tu número de nómina para ver todos tus reportes y en qué estatus van.</p>
+    <label for="cNomina">Número de nómina</label><div class="ac"><input type="text" id="cNomina" inputmode="numeric" autocomplete="off" placeholder="Escribe tu nómina" required></div>
+    <div class="acciones"><button class="btn" type="submit">Ver mis reportes</button></div>
+  </form>
+  <div id="resCons"></div>
+</div></section>
+
+<!-- ============ PERSONAL ============ -->
+<section class="vista" id="v-personal">
+  <form class="card col" id="fLogin" novalidate style="max-width:440px">
+    <h2>Acceso para personal</h2>
+    <p class="sub">Responsables, gerentes y RH.</p>
+    <label for="lUsuario">Usuario</label><input type="text" id="lUsuario" autocomplete="username" autocapitalize="off" required>
+    <label for="lClave">Contraseña</label><input type="password" id="lClave" autocomplete="current-password" required>
+    <div class="acciones"><button class="btn" type="submit">Entrar</button></div>
+  </form>
+  <div id="panel" class="oculto">
+    <div class="cab">
+      <div><h1 id="pHola">Bandeja</h1><div class="sub" id="pRol" style="margin:0"></div></div>
+      <div class="nav" id="pTabs" style="margin-top:6px"></div>
+      <button class="btn sec" type="button" id="pSalir" style="margin-top:6px">Salir</button>
+    </div>
+    <div id="tabBandeja">
+      <div class="chips" id="chips"></div>
+      <div class="filtros">
+        <div class="q"><label for="bQ">Buscar</label><input type="text" id="bQ" placeholder="Folio, unidad, nombre, nómina…"></div>
+        <div><label for="bEstado">Estado</label><select id="bEstado"></select></div>
+        <div><label for="bDep">Departamento</label><select id="bDep"></select></div>
+        <div><button class="btn sec" type="button" id="bRef" title="Actualizar">Actualizar</button></div>
+      </div>
+      <div class="lista" id="lista"></div>
+    </div>
+    <div id="tabKpi" class="oculto">
+      <div class="filtros" style="grid-template-columns:minmax(0,260px)">
+        <div><label for="kRango">Periodo (por fecha de creación)</label><select id="kRango">
+          <option value="mes">Este mes</option><option value="ant">Mes anterior</option><option value="90">Últimos 90 días</option><option value="todo">Todo</option></select></div>
+      </div>
+      <div id="kpiCont"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card"><button class="x" type="button" id="mX" aria-label="Cerrar">×</button><div id="mCuerpo"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+ * CONFIGURACIÓN: pega aquí la URL de tu Aplicación web de Apps Script.
+ * Si la dejas vacía, la página funciona en MODO DEMOSTRACIÓN.
+ * ===================================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzi17kNZTzLhWF2GC0i-n5vEsgX8Mu2OgQ925Ed_pE13FmhjNZp-AR5i9axMXXxcuV9/exec';
+
+/* =====================================================================
+ * NÚCLEO DEL SISTEMA DE SOLICITUDES (mismo código en Code.gs y en la demo)
+ * No edites este bloque por separado en cada archivo: se genera desde
+ * src/core.js con build.py.
+ * ===================================================================== */
+var ESTADOS = {
+  PENDIENTE_ACEPTACION: 'Pendiente de aceptación',
+  SIN_RESPONSABLE: 'Sin responsable (gerente designa)',
+  ACEPTADO: 'Aceptado, en revisión',
+  INFO_REQUERIDA: 'Información requerida al operador',
+  EN_PROCESO: 'En proceso',
+  EN_ESPERA_EXTERNA: 'En espera externa',
+  PENDIENTE_CONFIRMACION: 'Pendiente de confirmación',
+  CERRADO_CONFIRMADO: 'Cerrado: satisfactorio confirmado',
+  CERRADO_SIN_CONFIRMACION: 'Cerrado sin confirmación'
+};
+var ESTADOS_OPERADOR = { PENDIENTE_ACEPTACION: 'Recibido', SIN_RESPONSABLE: 'Recibido, asignando responsable', ACEPTADO: 'En revisión',
+  INFO_REQUERIDA: 'Te piden más información', EN_PROCESO: 'En proceso', EN_ESPERA_EXTERNA: 'En proceso (esperando apoyo externo)',
+  PENDIENTE_CONFIRMACION: 'Confirma la solución', CERRADO_CONFIRMADO: 'Cerrado: resuelto', CERRADO_SIN_CONFIRMACION: 'Cerrado sin confirmación' };
+var ABIERTOS = ['PENDIENTE_ACEPTACION', 'SIN_RESPONSABLE', 'ACEPTADO', 'INFO_REQUERIDA', 'EN_PROCESO', 'EN_ESPERA_EXTERNA', 'PENDIENTE_CONFIRMACION'];
+var RELOJ_CORRE = ['PENDIENTE_ACEPTACION', 'SIN_RESPONSABLE', 'ACEPTADO', 'EN_PROCESO'];
+var RELOJ_PAUSA = ['INFO_REQUERIDA', 'EN_ESPERA_EXTERNA'];
+
+var TABLAS = {
+  Folios: ['folio', 'creado', 'actualizado', 'estado', 'categoria', 'departamento', 'plazo_h', 'riesgo',
+    'nomina', 'nombre', 'correo_operador', 'unidad', 'planta', 'descripcion', 'evidencia', 'informo_coordinador',
+    'relacionado', 'etapa', 'responsable', 'gerente', 'limite_aceptacion', 'aceptado_en', 'inicio_plazo',
+    'pausa_min', 'pausa_desde', 'motivo_espera', 'fecha_seguimiento', 'recordatorio_75', 'ultimo_recordatorio',
+    'vencido', 'vencido_en', 'veces_vencido', 'justificacion', 'accion_correctiva', 'solucion', 'evidencia_solucion', 'solucion_en',
+    'en_plazo', 'limite_confirmacion', 'cerrado_en', 'reaperturas', 'critico', 'plan_critico'],
+  Historial: ['fecha', 'folio', 'actor', 'accion', 'detalle', 'visible_operador'],
+  Usuarios: ['usuario', 'nombre', 'correo', 'rol', 'departamentos', 'clave', 'activo'],
+  Categorias: ['id', 'categoria', 'departamento', 'plazo_h', 'responsable', 'suplente', 'gerente'],
+  Operadores: ['nomina', 'nombre', 'coordinador'],
+  Config: ['clave', 'valor', 'descripcion']
+};
+var CAMPOS_FECHA = ['creado', 'actualizado', 'limite_aceptacion', 'aceptado_en', 'inicio_plazo', 'pausa_desde',
+  'fecha_seguimiento', 'ultimo_recordatorio', 'vencido_en', 'solucion_en', 'limite_confirmacion', 'cerrado_en', 'fecha'];
+
+var CONFIG_BASE = [
+  ['horas_aceptacion', 2, 'Horas que tiene el responsable (y luego el suplente) para aceptar'],
+  ['max_reaperturas', 2, 'A partir de este número de reaperturas el folio se vuelve crítico'],
+  ['horas_confirmacion', 24, 'Horas que tiene el operador para confirmar la solución'],
+  ['correos_urgencias', '', 'Correos de Operaciones/Gerencia para riesgos de seguridad (separados por coma)'],
+  ['correos_rh', '', 'Correos de RH que reciben alertas (separados por coma)'],
+  ['plantas', 'ALPHABET, BOCAR, BORGWARNER RAMOS, CAMIONES, CINSA, DEACERO PLANTA SALTILLO, DRAXTON SALTILLO, EXTENSION, FEHRER, HI-LEX, ISRINGHAUSEN, LA-Z-BOY SALTILLO, METALSA, MIXING, MONTE BLANCO, MOTORES NORTE, MOTORES SUR, OMNISOURCE, SABRITAS SALTILLO, SANTA ANITA, VAN', 'Lista de plantas del formulario (separadas por coma)'],
+  ['escalamiento', 'NO', 'SI = si el responsable no acepta en horas_aceptacion, el folio pasa al suplente y luego al gerente'],
+  ['url_app', '', 'Dirección de la página en GitHub Pages (para los enlaces en los correos)'],
+  ['empresa', 'LIPU by TRAXION', 'Nombre que aparece en correos'],
+  ['correos_extra', 'NO', 'SI = además del aviso de reporte nuevo, manda correos de escalamiento, vencidos, riesgo, etc.'],
+  ['hc_id', '', 'ID del Google Sheet del HC (nómina y nombre). Vacío = usa la hoja Operadores de este archivo'],
+  ['hc_hoja', '', 'Nombre de la pestaña del HC (vacío = la primera)']
+];
+// [id, categoría, departamento, plazo_h, responsable (usuario), suplente, gerente]
+var CATEGORIAS_BASE = [
+  [1, 'Mantenimiento', 'Mantenimiento', 72, 'mbarron', '', 'mbarron'],
+  [2, 'Seguridad Vial', 'Seguridad Vial', 48, 'vrebolloso', '', 'vrebolloso'],
+  [3, 'Combustibles', 'Combustibles', 48, 'vaguirre', '', 'vaguirre'],
+  [4, 'Operaciones', 'Operaciones', 24, 'epulido', '', 'epulido'],
+  [5, 'Recursos Humanos', 'Recursos Humanos', 24, 'fmena', '', 'fmena'],
+  [6, 'Psicología', 'Psicología', 24, 'dcepeda', '', 'dcepeda']
+];
+// [usuario, nombre, correo, rol, departamentos] · la contraseña se escribe en el Sheet
+var USUARIOS_BASE = [
+  ['mbarron', 'Manuel Barrón', 'l.barron@lidcorp.mx', 'GERENTE', 'Mantenimiento'],
+  ['vrebolloso', 'Violeta Rebolloso', 'v.rebolloso@lidcorp.mx', 'GERENTE', 'Seguridad Vial'],
+  ['vaguirre', 'Viridiana Aguirre', 'combustibles.saltillo@lidcorp.mx', 'GERENTE', 'Combustibles'],
+  ['epulido', 'Ezequiel Pulido', 'g.pulido@lidcorp.mx', 'GERENTE', 'Operaciones'],
+  ['fmena', 'Fanny Mena', 'f.mena@lidcorp.mx', 'GERENTE', 'Recursos Humanos'],
+  ['dcepeda', 'Diego Cepeda', 'd.cepeda@traxion.global', 'GERENTE', 'Psicología']
+];
+
+function crearNucleo(db, env) {
+  var H = 3600000, MIN = 60000, DIA = 24 * H;
+
+  function err(m) { var e = new Error(m); e.usuario = true; throw e; }
+  function ahora() { return env.ahora(); }
+  function txt(v) { return v === null || v === undefined ? '' : String(v).trim(); }
+  function num(v, d) { var n = Number(v); return isNaN(n) || v === '' || v === null ? d : n; }
+  function si(v) { return txt(v).toUpperCase() === 'SI'; }
+  function lista(v) { return txt(v).split(',').map(function (s) { return s.trim(); }).filter(String); }
+
+  // ---------- lectura ----------
+  function config() {
+    var c = {};
+    CONFIG_BASE.forEach(function (r) { c[r[0]] = r[1]; });
+    db.listar('Config').forEach(function (r) { if (txt(r.clave)) c[txt(r.clave)] = r.valor; });
+    c.horas_aceptacion = num(c.horas_aceptacion, 2);
+    c.max_reaperturas = num(c.max_reaperturas, 2);
+    c.horas_confirmacion = num(c.horas_confirmacion, 24);
+    return c;
+  }
+  function usuarios() { return db.listar('Usuarios').filter(function (u) { return txt(u.usuario) && !/^no$/i.test(txt(u.activo)); }); }
+  function usuario(id) { id = txt(id).toLowerCase(); return usuarios().filter(function (u) { return txt(u.usuario).toLowerCase() === id; })[0] || null; }
+  function nombreDe(id) { var u = usuario(id); return u ? txt(u.nombre) || txt(u.usuario) : txt(id); }
+  function hc() {
+    var l = env.leerHC ? env.leerHC(config()) : null;
+    if (!l) l = db.listar('Operadores').map(function (o) { return [o.nomina, o.nombre]; });
+    var vistos = {};
+    return l.map(function (r) { return [txt(r[0]), txt(r[1])]; })
+      .filter(function (r) { if (!r[0] || !r[1] || !/\d/.test(r[0]) || vistos[r[0]]) return false; vistos[r[0]] = 1; return true; });
+  }
+  function categorias() { return db.listar('Categorias').filter(function (c) { return txt(c.categoria); }); }
+  function categoria(id) { return categorias().filter(function (c) { return txt(c.id) === txt(id) || txt(c.categoria) === txt(id); })[0] || null; }
+  function folios() { return db.listar('Folios'); }
+  function folio(id) {
+    id = txt(id).toUpperCase();
+    var f = folios().filter(function (x) { return txt(x.folio).toUpperCase() === id; })[0];
+    if (!f) err('No existe el folio ' + id);
+    return f;
+  }
+  function historial(id) { return db.listar('Historial').filter(function (h) { return txt(h.folio) === id; }); }
+
+  // ---------- escritura ----------
+  function guardar(f, cambios) {
+    cambios.actualizado = ahora();
+    db.actualizar('Folios', f, cambios);
+    for (var k in cambios) f[k] = cambios[k];
+  }
+  function registrar(f, actor, accion, detalle, visible) {
+    db.insertar('Historial', { fecha: ahora(), folio: f.folio, actor: actor, accion: accion, detalle: detalle || '', visible_operador: visible ? 'SI' : 'NO' });
+  }
+
+  // ---------- correo ----------
+  function correosDe(lst) {
+    var out = [];
+    lst.forEach(function (x) {
+      lista(x).forEach(function (y) {
+        if (y.indexOf('@') > 0) out.push(y);
+        else { var u = usuario(y); if (u && txt(u.correo)) out.push(txt(u.correo)); }
+      });
+    });
+    return out.filter(function (v, i, a) { return a.indexOf(v) === i; });
+  }
+  function avisar(destinos, asunto, f, mensaje, esAsignacion) {
+    if (!esAsignacion && !si(config().correos_extra)) return;
+    var para = correosDe(destinos);
+    if (!para.length) return;
+    var c = config();
+    var liga = txt(c.url_app) ? txt(c.url_app).replace(/[?#].*$/, '') + '?folio=' + encodeURIComponent(f.folio) : '';
+    var html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1d2a22">' +
+      '<p style="margin:0 0 6px;color:#2f7d4f;font-weight:bold">' + c.empresa + ' · Sistema de solicitudes</p>' +
+      '<h2 style="margin:0 0 10px">' + f.folio + ' · ' + esc(asunto) + '</h2>' +
+      '<p>' + esc(mensaje) + '</p>' +
+      '<table style="border-collapse:collapse;font-size:13px">' +
+      fila('Categoría', f.categoria) + fila('Estado', ESTADOS[f.estado] || f.estado) + fila('Operador', f.nombre + ' (' + f.nomina + ')') +
+      fila('Unidad / planta', f.unidad + ' · ' + f.planta) + fila('Descripción', f.descripcion) +
+      fila('Responsable', f.responsable ? nombreDe(f.responsable) : 'Sin asignar') + '</table>' +
+      (liga ? '<p><a href="' + liga + '">Abrir folio</a></p>' : '') + '</div>';
+    try { env.enviarCorreo(para.join(','), '[' + f.folio + '] ' + asunto, html); } catch (e) { /* un correo fallido no detiene el flujo */ }
+  }
+  function asuntoNuevo(f, t) { return (si(f.riesgo) ? 'URGENTE · RIESGO DE SEGURIDAD · ' : '') + t + ': ' + f.categoria + ' · ' + f.unidad; }
+  function fila(a, b) { return '<tr><td style="padding:3px 10px 3px 0;color:#667">' + a + '</td><td style="padding:3px 0">' + esc(b) + '</td></tr>'; }
+  function esc(s) { return txt(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+  function rh() { return [config().correos_rh].concat(usuarios().filter(function (u) { return txt(u.rol).toUpperCase() === 'RH'; }).map(function (u) { return u.usuario; })); }
+
+  // ---------- plazos ----------
+  function limitePlazo(f, t) {
+    t = t || ahora();
+    var pausa = num(f.pausa_min, 0) * MIN;
+    if (f.pausa_desde) pausa += t - f.pausa_desde;
+    return num(f.inicio_plazo, f.creado) + num(f.plazo_h, 24) * H + pausa;
+  }
+  function pausar(f, cambios) { if (!f.pausa_desde) cambios.pausa_desde = ahora(); }
+  function reanudarReloj(f, cambios) {
+    if (f.pausa_desde) {
+      cambios.pausa_min = num(f.pausa_min, 0) + Math.round((ahora() - f.pausa_desde) / MIN);
+      cambios.pausa_desde = '';
+    }
+  }
+
+  // ---------- asignación y escalamiento ----------
+  function escalar(f, motivo) {
+    var cat = categoria(f.categoria) || {};
+    var c = config();
+    if (f.etapa === 'FIJO' && txt(cat.suplente) && usuario(cat.suplente)) {
+      guardar(f, { etapa: 'SUPLENTE', responsable: txt(cat.suplente), estado: 'PENDIENTE_ACEPTACION', limite_aceptacion: ahora() + c.horas_aceptacion * H });
+      registrar(f, 'Sistema', 'Suplente activado', motivo + '. Se asigna a ' + nombreDe(cat.suplente) + '.', false);
+      avisar([f.responsable], asuntoNuevo(f, 'Tienes un reporte nuevo (como suplente)'), f, motivo + '. Tienes ' + c.horas_aceptacion + ' h para aceptarlo en el sistema.', true);
+      avisar([f.gerente], 'Suplente activado', f, motivo + '. Se activó al suplente ' + nombreDe(cat.suplente) + '.');
+    } else {
+      guardar(f, { etapa: 'GERENTE', responsable: '', estado: 'SIN_RESPONSABLE', limite_aceptacion: '' });
+      registrar(f, 'Sistema', 'Sin responsable', motivo + '. El gerente debe designar un responsable alternativo.', false);
+      avisar([f.gerente].concat(rh()), 'Designa un responsable alternativo', f, motivo + '. Nadie ha aceptado el folio; el gerente debe designar a otra persona.');
+    }
+  }
+
+  // ---------- reloj automático (cada 15 min en Apps Script) ----------
+  function revisarTiempos() {
+    var t = ahora(), c = config(), cambios = 0;
+    folios().forEach(function (f) {
+      if (ABIERTOS.indexOf(f.estado) < 0) return;
+      if (si(c.escalamiento) && f.estado === 'PENDIENTE_ACEPTACION' && f.limite_aceptacion && t > f.limite_aceptacion) {
+        escalar(f, (f.etapa === 'SUPLENTE' ? 'El suplente' : 'El responsable fijo') + ' no aceptó dentro de ' + c.horas_aceptacion + ' h'); cambios++;
+      }
+      if (RELOJ_CORRE.indexOf(f.estado) >= 0) {
+        var lim = limitePlazo(f, t), ini = num(f.inicio_plazo, f.creado);
+        if (!si(f.vencido) && t > lim) {
+          guardar(f, { vencido: 'SI', vencido_en: t, veces_vencido: num(f.veces_vencido, 0) + 1 });
+          registrar(f, 'Sistema', 'PLAZO VENCIDO', 'Se superó el plazo de ' + f.plazo_h + ' h. El gerente debe justificar y definir acción correctiva.', false);
+          avisar([f.gerente, f.responsable].concat(rh()), 'PLAZO VENCIDO', f, 'El folio superó su plazo de solución de ' + f.plazo_h + ' h. El gerente debe registrar la justificación y la acción correctiva.');
+          cambios++;
+        } else if (!si(f.recordatorio_75) && !si(f.vencido) && f.responsable && t > ini + (lim - ini) * 0.75) {
+          guardar(f, { recordatorio_75: 'SI' });
+          avisar([f.responsable], 'Recordatorio: queda 25 % del plazo', f, 'El plazo vence el ' + fecha(lim) + '.');
+          cambios++;
+        }
+      }
+      if (f.estado === 'EN_ESPERA_EXTERNA' && f.fecha_seguimiento && t > f.fecha_seguimiento &&
+        (!f.ultimo_recordatorio || t - f.ultimo_recordatorio > DIA)) {
+        guardar(f, { ultimo_recordatorio: t });
+        avisar([f.responsable, f.gerente], 'Seguimiento de apoyo externo', f, 'Llegó la fecha de seguimiento del apoyo externo (' + txt(f.motivo_espera) + ').');
+        cambios++;
+      }
+      if (f.estado === 'PENDIENTE_CONFIRMACION' && f.limite_confirmacion && t > f.limite_confirmacion) {
+        guardar(f, { estado: 'CERRADO_SIN_CONFIRMACION', cerrado_en: t });
+        registrar(f, 'Sistema', 'Cerrado sin confirmación', 'El operador no respondió en ' + c.horas_confirmacion + ' h.', true);
+        avisar([f.responsable, f.correo_operador], 'Folio cerrado sin confirmación', f, 'El operador no respondió dentro de ' + c.horas_confirmacion + ' h.');
+        cambios++;
+      }
+    });
+    return cambios;
+  }
+  function fecha(ms) { return env.formatoFecha ? env.formatoFecha(ms) : new Date(ms).toISOString(); }
+
+  // ---------- vistas ----------
+  function vistaOperador(f) {
+    return {
+      folio: f.folio, creado: f.creado, actualizado: f.actualizado, estado: f.estado, estado_txt: ESTADOS_OPERADOR[f.estado],
+      categoria: f.categoria, departamento: f.departamento, plazo_h: f.plazo_h, riesgo: f.riesgo, nombre: f.nombre,
+      unidad: f.unidad, planta: f.planta, descripcion: f.descripcion, evidencia: f.evidencia,
+      responsable: f.responsable ? nombreDe(f.responsable) : '', limite_plazo: limitePlazo(f),
+      pausado: RELOJ_PAUSA.indexOf(f.estado) >= 0, solucion: f.solucion, evidencia_solucion: f.evidencia_solucion,
+      limite_confirmacion: f.limite_confirmacion, reaperturas: num(f.reaperturas, 0),
+      historial: historial(f.folio).filter(function (h) { return si(h.visible_operador); })
+        .map(function (h) { return { fecha: h.fecha, accion: h.accion, detalle: h.detalle }; })
+    };
+  }
+  function vistaPersonal(f, conHistorial) {
+    var o = {};
+    TABLAS.Folios.forEach(function (k) { o[k] = f[k]; });
+    o.estado_txt = ESTADOS[f.estado];
+    o.responsable_nombre = f.responsable ? nombreDe(f.responsable) : '';
+    o.gerente_nombre = f.gerente ? nombreDe(f.gerente) : '';
+    o.limite_plazo = limitePlazo(f);
+    o.pausado = RELOJ_PAUSA.indexOf(f.estado) >= 0;
+    o.abierto = ABIERTOS.indexOf(f.estado) >= 0;
+    if (conHistorial) o.historial = historial(f.folio).map(function (h) { return { fecha: h.fecha, actor: h.actor, accion: h.accion, detalle: h.detalle }; });
+    return o;
+  }
+
+  // ---------- permisos ----------
+  function sesion(token) {
+    var id = env.sesion.leer(txt(token));
+    var u = id && usuario(id);
+    if (!u) err('SESION');
+    return u;
+  }
+  function rol(u) { return txt(u.rol).toUpperCase(); }
+  function puedeVer(u, f) {
+    var r = rol(u), deps = lista(u.departamentos);
+    if (r === 'ADMIN' || r === 'RH') return true;
+    if (deps.indexOf('*') >= 0 || deps.indexOf(txt(f.departamento)) >= 0) return true;
+    return txt(f.responsable) === txt(u.usuario) || txt(f.gerente) === txt(u.usuario);
+  }
+  function esGerente(u, f) { var r = rol(u); return r === 'ADMIN' || (r === 'GERENTE' && puedeVer(u, f)); }
+  function esResponsable(u, f) { return txt(f.responsable).toLowerCase() === txt(u.usuario).toLowerCase() || esGerente(u, f); }
+
+  function hash(clave) { return 'h:' + env.hash('solicitudes-lipu|' + clave); }
+
+  // ---------- validación de archivos ----------
+  function subir(archivos, prefijo) {
+    return (archivos || []).slice(0, 4).map(function (a, i) {
+      return env.guardarArchivo(prefijo + '-' + (i + 1) + '.jpg', a.datos, a.tipo || 'image/jpeg');
+    }).join('\n');
+  }
+
+  // ===================== ACCIONES =====================
+  var publico = {
+    catalogo: function () {
+      var c = config();
+      return {
+        categorias: categorias().map(function (x) { return { id: x.id, categoria: x.categoria, departamento: x.departamento, plazo_h: num(x.plazo_h, 24) }; }),
+        plantas: lista(c.plantas), empresa: c.empresa, horas_confirmacion: c.horas_confirmacion
+      };
+    },
+    operador: function (p) {
+      var n = txt(p.nomina);
+      var o = hc().filter(function (x) { return x[0] === n; })[0];
+      return { encontrado: !!o, nombre: o ? o[1] : '' };
+    },
+    operadores: function () { return { lista: hc() }; },
+    misFolios: function (p) {
+      var n = txt(p.nomina);
+      if (!n) err('Escribe tu número de nómina');
+      var lst = folios().filter(function (f) { return txt(f.nomina) === n; })
+        .sort(function (a, b) { return b.creado - a.creado; })
+        .map(function (f) {
+          return { folio: f.folio, creado: f.creado, actualizado: f.actualizado, categoria: f.categoria, unidad: f.unidad, planta: f.planta,
+            descripcion: f.descripcion, estado: f.estado, estado_txt: ESTADOS_OPERADOR[f.estado], riesgo: f.riesgo, abierto: ABIERTOS.indexOf(f.estado) >= 0 };
+        });
+      return { folios: lst };
+    },
+    buscarDuplicado: function (p) {
+      var cat = categoria(p.categoria);
+      var u = txt(p.unidad).toUpperCase();
+      var f = folios().filter(function (x) {
+        return ABIERTOS.indexOf(x.estado) >= 0 && cat && txt(x.categoria) === txt(cat.categoria) && txt(x.unidad).toUpperCase() === u;
+      })[0];
+      return { duplicado: f ? { folio: f.folio, estado_txt: ESTADOS_OPERADOR[f.estado], descripcion: f.descripcion, creado: f.creado, nombre: f.nombre } : null };
+    },
+    crear: function (p) {
+      var d = p.datos || {};
+      ['nomina', 'nombre', 'unidad', 'planta', 'descripcion'].forEach(function (k) { if (!txt(d[k])) err('Falta el campo: ' + k); });
+      var cat = categoria(d.categoria);
+      if (!cat) err('Categoría no válida');
+      var c = config(), t = ahora();
+      return env.conCandado(function () {
+        var max = 0;
+        folios().forEach(function (x) { var m = /(\d+)$/.exec(txt(x.folio)); if (m) max = Math.max(max, Number(m[1])); });
+        var id = 'SOL-' + ('00000' + (max + 1)).slice(-5);
+        var resp = txt(cat.responsable) && usuario(cat.responsable) ? txt(cat.responsable) : '';
+        var f = {
+          folio: id, creado: t, actualizado: t, categoria: txt(cat.categoria), departamento: txt(cat.departamento),
+          plazo_h: num(cat.plazo_h, 24), riesgo: d.riesgo === 'SI' ? 'SI' : 'NO', nomina: txt(d.nomina), nombre: txt(d.nombre),
+          correo_operador: '', unidad: txt(d.unidad).toUpperCase(), planta: txt(d.planta), descripcion: txt(d.descripcion),
+          evidencia: subir(p.archivos, id), informo_coordinador: d.informo_coordinador === 'SI' ? 'SI' : 'NO',
+          relacionado: txt(p.relacionado), etapa: 'FIJO', responsable: resp, gerente: txt(cat.gerente),
+          estado: 'PENDIENTE_ACEPTACION', limite_aceptacion: t + c.horas_aceptacion * H, inicio_plazo: t, pausa_min: 0,
+          vencido: 'NO', veces_vencido: 0, reaperturas: 0, critico: 'NO', recordatorio_75: 'NO'
+        };
+        db.insertar('Folios', f);
+        registrar(f, f.nombre + ' (' + f.nomina + ')', 'Solicitud creada', f.categoria + ' · plazo ' + f.plazo_h + ' h' + (f.relacionado ? ' · el operador indicó que es distinto de ' + f.relacionado : ''), true);
+        if (f.riesgo === 'SI') {
+          registrar(f, 'Sistema', 'AVISO URGENTE', 'El operador reportó riesgo de seguridad inmediato. Se activó el protocolo operativo.', true);
+          avisar([c.correos_urgencias, f.gerente], 'URGENTE: riesgo de seguridad', f, 'El operador reportó un riesgo de seguridad inmediato. Operaciones/Gerencia deben atender de inmediato; el folio sigue su asignación normal.');
+        }
+        if (resp) {
+          registrar(f, 'Sistema', 'Asignado', 'Responsable fijo: ' + nombreDe(resp) + '. Tiene ' + c.horas_aceptacion + ' h para aceptar.', false);
+          avisar([resp], asuntoNuevo(f, 'Tienes un reporte nuevo'), f, 'Tienes ' + c.horas_aceptacion + ' h para aceptarlo en el sistema.', true);
+          avisar([f.gerente].concat(rh()), 'Nueva solicitud', f, 'Se registró una nueva solicitud para ' + f.departamento + '.');
+        } else {
+          escalar(f, 'La categoría no tiene responsable fijo configurado');
+        }
+        if (f.correo_operador) avisar([f.correo_operador], 'Tu solicitud fue registrada', f, 'Guarda tu folio para consultarlo.');
+        return { folio: f.folio, plazo_h: f.plazo_h };
+      });
+    },
+    agregarInfo: function (p) {
+      var f = folio(p.folio);
+      if (ABIERTOS.indexOf(f.estado) < 0) err('El folio ya está cerrado');
+      if (!txt(p.texto) && !(p.archivos || []).length) err('Escribe la información o adjunta una foto');
+      var urls = subir(p.archivos, f.folio + '-add' + (ahora() % 100000));
+      var cambios = {};
+      if (urls) cambios.evidencia = [txt(f.evidencia), urls].filter(String).join('\n');
+      var era = f.estado;
+      if (era === 'INFO_REQUERIDA') { reanudarReloj(f, cambios); cambios.estado = 'ACEPTADO'; }
+      guardar(f, cambios);
+      var quien = txt(p.nombre) || txt(p.nomina);
+      registrar(f, quien + (p.nomina ? ' (' + txt(p.nomina) + ')' : ''), era === 'INFO_REQUERIDA' ? 'Información enviada' : 'Información agregada', txt(p.texto) + (urls ? ' [+ fotos]' : ''), true);
+      avisar([f.responsable || f.gerente], era === 'INFO_REQUERIDA' ? 'El operador envió la información' : 'Se agregó información al folio', f, txt(p.texto));
+      return { folio: f.folio };
+    },
+    consultar: function (p) {
+      var f = folio(p.folio);
+      if (txt(f.nomina) !== txt(p.nomina)) err('La nómina no coincide con el folio');
+      return { folio: vistaOperador(f) };
+    },
+    confirmar: function (p) {
+      var f = folio(p.folio);
+      if (txt(f.nomina) !== txt(p.nomina)) err('La nómina no coincide con el folio');
+      if (f.estado !== 'PENDIENTE_CONFIRMACION') err('Este folio no está esperando confirmación');
+      var c = config(), t = ahora();
+      if (p.resuelto) {
+        guardar(f, { estado: 'CERRADO_CONFIRMADO', cerrado_en: t });
+        registrar(f, f.nombre + ' (' + f.nomina + ')', 'Solución confirmada', txt(p.comentario) || 'El operador confirmó que quedó resuelto.', true);
+        avisar([f.responsable], 'Solución confirmada por el operador', f, txt(p.comentario) || 'Folio cerrado como satisfactorio confirmado.');
+      } else {
+        if (!txt(p.comentario)) err('Explica qué sigue fallando');
+        var n = num(f.reaperturas, 0) + 1;
+        var critico = n >= c.max_reaperturas;
+        guardar(f, {
+          estado: 'EN_PROCESO', reaperturas: n, critico: critico ? 'SI' : f.critico, inicio_plazo: t, pausa_min: 0, pausa_desde: '',
+          vencido: 'NO', vencido_en: '', recordatorio_75: 'NO', limite_confirmacion: '', solucion_en: '', en_plazo: ''
+        });
+        registrar(f, f.nombre + ' (' + f.nomina + ')', 'Solución rechazada: folio reabierto (' + n + ')', txt(p.comentario), true);
+        if (critico) {
+          registrar(f, 'Sistema', 'CASO CRÍTICO', 'Lleva ' + n + ' reaperturas. El gerente debe definir un plan de solución.', false);
+          avisar([f.gerente, f.responsable].concat(rh()), 'CASO CRÍTICO: ' + n + ' reaperturas', f, 'El operador volvió a rechazar la solución: ' + txt(p.comentario) + '. El gerente debe definir el plan de solución.');
+        } else {
+          avisar([f.responsable, f.gerente], 'Folio reabierto', f, 'El operador rechazó la solución: ' + txt(p.comentario) + '. El plazo se reinicia.');
+        }
+      }
+      return { folio: vistaOperador(f) };
+    },
+    login: function (p) {
+      var u = usuario(p.usuario);
+      var clave = txt(p.clave);
+      if (!u || !clave) err('Usuario o contraseña incorrectos');
+      var guardada = txt(u.clave);
+      if (guardada.indexOf('h:') === 0) { if (guardada !== hash(clave)) err('Usuario o contraseña incorrectos'); }
+      else {
+        if (guardada !== clave) err('Usuario o contraseña incorrectos');
+        db.actualizar('Usuarios', u, { clave: hash(clave) });
+      }
+      var token = env.nuevoToken();
+      env.sesion.guardar(token, txt(u.usuario));
+      return { token: token, usuario: { usuario: u.usuario, nombre: u.nombre, rol: rol(u), departamentos: u.departamentos } };
+    }
+  };
+
+  var personal = {
+    bandeja: function (p, u) {
+      var lst = folios().filter(function (f) { return puedeVer(u, f); }).map(function (f) { return vistaPersonal(f, false); });
+      lst.sort(function (a, b) { return b.creado - a.creado; });
+      return {
+        folios: lst,
+        usuarios: usuarios().map(function (x) { return { usuario: x.usuario, nombre: x.nombre, rol: rol(x), departamentos: x.departamentos }; }),
+        escalamiento: si(config().escalamiento)
+      };
+    },
+    detalle: function (p, u) {
+      var f = folio(p.folio);
+      if (!puedeVer(u, f)) err('No tienes acceso a este folio');
+      return { folio: vistaPersonal(f, true) };
+    },
+    accion: function (p, u) {
+      var f = folio(p.folio);
+      if (!puedeVer(u, f)) err('No tienes acceso a este folio');
+      var tipo = txt(p.tipo), c = config(), t = ahora(), yo = txt(u.nombre) || txt(u.usuario), cambios = {};
+      function req(cond, m) { if (!cond) err(m); }
+      function estado() { return [].slice.call(arguments).indexOf(f.estado) >= 0; }
+      switch (tipo) {
+        case 'aceptar':
+          req(estado('PENDIENTE_ACEPTACION'), 'El folio no está pendiente de aceptación');
+          req(txt(f.responsable).toLowerCase() === txt(u.usuario).toLowerCase() || rol(u) === 'ADMIN', 'Solo el responsable asignado puede aceptar');
+          guardar(f, { estado: 'ACEPTADO', aceptado_en: t, limite_aceptacion: '' });
+          registrar(f, yo, 'Aceptado', 'Responsable: ' + nombreDe(f.responsable), true);
+          break;
+        case 'rechazar':
+          req(si(c.escalamiento), 'El escalamiento está desactivado: acepta el folio o pide al administrador que lo reasigne');
+          req(estado('PENDIENTE_ACEPTACION'), 'El folio no está pendiente de aceptación');
+          req(txt(f.responsable).toLowerCase() === txt(u.usuario).toLowerCase() || rol(u) === 'ADMIN', 'Solo el responsable asignado puede rechazar');
+          registrar(f, yo, 'No acepta hacerse cargo', txt(p.texto), false);
+          escalar(f, nombreDe(f.responsable) + ' no aceptó hacerse cargo' + (txt(p.texto) ? ' (' + txt(p.texto) + ')' : ''));
+          break;
+        case 'designar':
+          req(esGerente(u, f), 'Solo el gerente puede designar responsable');
+          req(ABIERTOS.indexOf(f.estado) >= 0 && f.estado !== 'PENDIENTE_CONFIRMACION', 'No se puede reasignar en este estado');
+          var nuevo = usuario(p.usuario);
+          req(nuevo, 'Elige a un usuario válido');
+          var desdeSin = estado('PENDIENTE_ACEPTACION', 'SIN_RESPONSABLE');
+          cambios = { responsable: txt(nuevo.usuario), etapa: 'ALTERNO' };
+          if (desdeSin) { cambios.estado = 'ACEPTADO'; cambios.aceptado_en = t; cambios.limite_aceptacion = ''; }
+          guardar(f, cambios);
+          registrar(f, yo, desdeSin ? 'Responsable alternativo designado' : 'Folio reasignado', nombreDe(nuevo.usuario) + (txt(p.texto) ? ' · ' + txt(p.texto) : ''), true);
+          avisar([nuevo.usuario], asuntoNuevo(f, 'Tienes un reporte nuevo (asignado por ' + yo + ')'), f, 'El folio queda aceptado a tu nombre.', true);
+          if (desdeSin) avisar(rh(), 'Responsable alternativo designado', f, yo + ' designó a ' + nombreDe(nuevo.usuario) + '.');
+          break;
+        case 'pedirInfo':
+          req(esResponsable(u, f), 'Solo el responsable puede pedir información');
+          req(estado('ACEPTADO', 'EN_PROCESO'), 'Primero acepta el folio');
+          req(txt(p.texto), 'Escribe qué información necesitas');
+          cambios = { estado: 'INFO_REQUERIDA' }; pausar(f, cambios); guardar(f, cambios);
+          registrar(f, yo, 'Se solicita información al operador', txt(p.texto), true);
+          avisar([f.correo_operador], 'Necesitamos más información', f, txt(p.texto) + ' Responde desde "Consultar folio".');
+          break;
+        case 'iniciar':
+          req(esResponsable(u, f), 'Solo el responsable puede iniciar la atención');
+          req(estado('ACEPTADO'), 'El folio debe estar aceptado y con información suficiente');
+          guardar(f, { estado: 'EN_PROCESO' });
+          registrar(f, yo, 'Atención iniciada', 'Estado EN PROCESO' + (txt(p.texto) ? ' · ' + txt(p.texto) : ''), true);
+          avisar([f.correo_operador], 'Tu solicitud está en proceso', f, 'El departamento ya está atendiendo tu solicitud.');
+          break;
+        case 'esperaExterna':
+          req(esResponsable(u, f), 'Solo el responsable puede registrar apoyo externo');
+          req(estado('EN_PROCESO'), 'El folio debe estar en proceso');
+          req(txt(p.texto) && p.fecha, 'Registra motivo y fecha de seguimiento');
+          cambios = { estado: 'EN_ESPERA_EXTERNA', motivo_espera: txt(p.texto), fecha_seguimiento: Number(p.fecha), ultimo_recordatorio: '' };
+          pausar(f, cambios); guardar(f, cambios);
+          registrar(f, yo, 'En espera externa (plazo en pausa)', txt(p.texto) + ' · seguimiento ' + fecha(Number(p.fecha)), true);
+          avisar([f.gerente].concat(rh()), 'Folio en espera externa', f, txt(p.texto));
+          break;
+        case 'reanudar':
+          req(esResponsable(u, f), 'Solo el responsable puede reanudar');
+          req(estado('EN_ESPERA_EXTERNA'), 'El folio no está en espera externa');
+          cambios = { estado: 'EN_PROCESO' }; reanudarReloj(f, cambios); guardar(f, cambios);
+          registrar(f, yo, 'Apoyo externo recibido: plazo reanudado', txt(p.texto), true);
+          break;
+        case 'reportarSolucion':
+          req(esResponsable(u, f), 'Solo el responsable puede reportar la solución');
+          req(estado('EN_PROCESO'), 'El folio debe estar en proceso');
+          req(txt(p.texto), 'Describe la solución');
+          var urls = subir(p.archivos, f.folio + '-sol' + (num(f.reaperturas, 0) + 1));
+          var enPlazo = t <= limitePlazo(f, t);
+          guardar(f, {
+            estado: 'PENDIENTE_CONFIRMACION', solucion: txt(p.texto), evidencia_solucion: urls, solucion_en: t,
+            en_plazo: enPlazo ? 'SI' : 'NO', limite_confirmacion: t + c.horas_confirmacion * H
+          });
+          registrar(f, yo, 'Solución reportada', txt(p.texto) + (urls ? ' [+ evidencia]' : ''), true);
+          avisar([f.correo_operador], 'Confirma la solución de tu solicitud', f, 'Tienes ' + c.horas_confirmacion + ' h para confirmar o rechazar desde "Consultar folio". Si no respondes, el folio se cierra sin confirmación.');
+          break;
+        case 'justificar':
+          req(esGerente(u, f), 'Solo el gerente puede justificar el incumplimiento');
+          req(si(f.vencido), 'El folio no tiene el plazo vencido');
+          req(txt(p.texto) && txt(p.correctiva), 'Escribe justificación y acción correctiva');
+          guardar(f, { justificacion: txt(p.texto), accion_correctiva: txt(p.correctiva) });
+          registrar(f, yo, 'Incumplimiento justificado', txt(p.texto) + ' · Acción: ' + txt(p.correctiva), false);
+          avisar(rh().concat([f.responsable]), 'Justificación de plazo vencido', f, txt(p.texto) + ' · Acción correctiva: ' + txt(p.correctiva));
+          break;
+        case 'planCritico':
+          req(esGerente(u, f), 'Solo el gerente puede definir el plan');
+          req(si(f.critico), 'El folio no es crítico');
+          req(txt(p.texto), 'Escribe el plan de solución');
+          guardar(f, { plan_critico: txt(p.texto) });
+          registrar(f, yo, 'Plan de solución (caso crítico)', txt(p.texto), true);
+          avisar([f.responsable].concat(rh()), 'Plan para caso crítico', f, txt(p.texto));
+          break;
+        case 'marcarRiesgo':
+          req(!si(f.riesgo), 'Ya está marcado con riesgo');
+          guardar(f, { riesgo: 'SI' });
+          registrar(f, yo, 'AVISO URGENTE', 'Se marcó riesgo de seguridad inmediato. ' + txt(p.texto), true);
+          avisar([c.correos_urgencias, f.gerente], 'URGENTE: riesgo de seguridad', f, yo + ' marcó riesgo de seguridad inmediato. ' + txt(p.texto));
+          break;
+        case 'nota':
+          req(txt(p.texto), 'Escribe la nota');
+          registrar(f, yo, 'Nota interna', txt(p.texto), false);
+          guardar(f, {});
+          break;
+        default: err('Acción desconocida');
+      }
+      return { folio: vistaPersonal(f, true) };
+    },
+    indicadores: function (p, u) {
+      var r = rol(u);
+      if (['ADMIN', 'RH', 'GERENTE'].indexOf(r) < 0) err('Solo gerentes y RH ven indicadores');
+      var desde = num(p.desde, 0), hasta = num(p.hasta, 9e15), t = ahora();
+      var lst = folios().filter(function (f) { return puedeVer(u, f) && f.creado >= desde && f.creado < hasta; });
+      var porDep = {}, porEstado = {};
+      Object.keys(ESTADOS).forEach(function (k) { porEstado[k] = 0; });
+      var res = { total: lst.length, abiertos: 0, vencidos_abiertos: 0, riesgo: 0, criticos: 0, confirmados: 0, sin_confirmacion: 0, reaperturas: 0 };
+      lst.forEach(function (f) {
+        porEstado[f.estado] = (porEstado[f.estado] || 0) + 1;
+        var d = porDep[f.departamento] = porDep[f.departamento] || { departamento: f.departamento, total: 0, abiertos: 0, soluciones: 0, en_plazo: 0, vencidos: 0, reaperturas: 0, sin_confirmacion: 0, acept_h: 0, acept_n: 0 };
+        var abierto = ABIERTOS.indexOf(f.estado) >= 0;
+        d.total++; if (abierto) { d.abiertos++; res.abiertos++; }
+        if (si(f.vencido) || num(f.veces_vencido, 0) > 0) d.vencidos++;
+        if (abierto && si(f.vencido)) res.vencidos_abiertos++;
+        if (si(f.riesgo)) res.riesgo++;
+        if (si(f.critico)) res.criticos++;
+        d.reaperturas += num(f.reaperturas, 0); res.reaperturas += num(f.reaperturas, 0);
+        if (f.en_plazo === 'SI' || f.en_plazo === 'NO') { d.soluciones++; if (f.en_plazo === 'SI') d.en_plazo++; }
+        if (f.estado === 'CERRADO_SIN_CONFIRMACION') { d.sin_confirmacion++; res.sin_confirmacion++; }
+        if (f.estado === 'CERRADO_CONFIRMADO') res.confirmados++;
+        if (f.aceptado_en) { d.acept_h += (f.aceptado_en - f.creado) / H; d.acept_n++; }
+      });
+      var deps = Object.keys(porDep).map(function (k) {
+        var d = porDep[k];
+        d.pct_en_plazo = d.soluciones ? Math.round(d.en_plazo * 100 / d.soluciones) : null;
+        d.prom_aceptacion_h = d.acept_n ? Math.round(d.acept_h / d.acept_n * 10) / 10 : null;
+        delete d.acept_h; delete d.acept_n; return d;
+      }).sort(function (a, b) { return b.total - a.total; });
+      var sol = deps.reduce(function (a, d) { return a + d.soluciones; }, 0), ok = deps.reduce(function (a, d) { return a + d.en_plazo; }, 0);
+      res.pct_en_plazo = sol ? Math.round(ok * 100 / sol) : null;
+      return { resumen: res, departamentos: deps, estados: porEstado, generado: t };
+    }
+  };
+
+  function atender(p) {
+    try {
+      p = p || {};
+      revisarTiempos();
+      var a = txt(p.accion);
+      if (publico[a]) return { ok: true, datos: publico[a](p) };
+      if (personal[a]) { var u = sesion(p.token); return { ok: true, datos: personal[a](p, u) }; }
+      err('Acción desconocida: ' + a);
+    } catch (e) {
+      return { ok: false, error: e.message || String(e), sesion: e.message === 'SESION' };
+    }
+  }
+
+  return { atender: atender, revisarTiempos: revisarTiempos, hash: hash, limitePlazo: limitePlazo };
+}
+
+
+{
+/* ---------------- utilidades ---------------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const DEMO = !API_URL;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const H = 3600000;
+const fmt = ms => ms ? new Date(ms).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+function toast(m, err) { const t = $('#toast'); t.textContent = m; t.className = 'toast on' + (err ? ' err' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', 4200); }
+function restante(ms, ahora) {
+  const d = ms - ahora, a = Math.abs(d), h = Math.floor(a / H), m = Math.floor(a % H / 60000);
+  const t = h >= 48 ? Math.floor(h / 24) + ' d ' + (h % 24) + ' h' : h + ' h ' + m + ' min';
+  return d >= 0 ? 'Quedan ' + t : 'Vencido hace ' + t;
+}
+
+/* ---------------- backend: demo o Apps Script ---------------- */
+let demo = null;
+if (DEMO) demo = crearDemo();
+function ahoraApp() { return DEMO ? demo.ahora() : Date.now(); }
+async function api(p) {
+  $('#carga').className = 'cargando on';
+  try {
+    let r;
+    if (DEMO) { await new Promise(s => setTimeout(s, 180)); r = demo.atender(JSON.parse(JSON.stringify(p))); }
+    else {
+      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) });
+      r = await res.json();
+    }
+    if (!r.ok) {
+      if (r.sesion) { cerrarSesion(); toast('Tu sesión terminó, vuelve a entrar', true); }
+      throw new Error(r.error);
+    }
+    return r.datos;
+  } catch (e) {
+    if (e instanceof TypeError) throw new Error('Sin conexión con el servidor. Revisa tu internet e intenta de nuevo.');
+    throw e;
+  } finally { $('#carga').className = 'cargando'; }
+}
+
+function crearDemo() {
+  const CLAVE = 'solicitudes_lipu_demo_v3';
+  let st;
+  try { st = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { }
+  const nuevo = !st;
+  if (nuevo) st = { t: {}, off: 0, id: 0, ses: {}, correos: [] };
+  Object.keys(TABLAS).forEach(k => st.t[k] = st.t[k] || []);
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch (e) { } };
+  const db = {
+    listar: t => st.t[t],
+    insertar: (t, o) => { o._id = ++st.id; st.t[t].push(o); },
+    actualizar: (t, o, c) => { Object.assign(o, c); }
+  };
+  const env = {
+    ahora: () => Date.now() + st.off,
+    enviarCorreo: (para, asunto, html) => { st.correos.unshift({ para, asunto, html, fecha: env.ahora() }); st.correos = st.correos.slice(0, 80); },
+    guardarArchivo: (n, datos) => datos,
+    nuevoToken: () => 'demo-' + Math.random().toString(36).slice(2),
+    sesion: { guardar: (k, v) => st.ses[k] = v, leer: k => st.ses[k] },
+    hash: s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(16); },
+    conCandado: f => f(),
+    formatoFecha: ms => new Date(ms).toLocaleString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+  };
+  const nucleo = crearNucleo(db, env);
+  if (nuevo) sembrar();
+  function sembrar() {
+    CONFIG_BASE.forEach(r => db.insertar('Config', { clave: r[0], valor: r[1], descripcion: r[2] }));
+    db.insertar('Usuarios', { usuario: 'admin', nombre: 'Administrador', correo: '', rol: 'ADMIN', departamentos: '*', clave: 'demo', activo: 'SI' });
+    USUARIOS_BASE.forEach(u => db.insertar('Usuarios', { usuario: u[0], nombre: u[1], correo: u[2], rol: u[3], departamentos: u[4], clave: 'demo', activo: 'SI' }));
+    CATEGORIAS_BASE.forEach(c => db.insertar('Categorias', { id: c[0], categoria: c[1], departamento: c[2], plazo_h: c[3], responsable: c[4], suplente: c[5], gerente: c[6] }));
+    [['1001', 'Juan Martínez'], ['1002', 'Pedro Gómez'], ['1003', 'Luis Hernández'], ['1004', 'María López'], ['1010', 'José Ramírez'], ['1011', 'Francisco Torres'],
+     ['1012', 'Alejandro Flores'], ['1013', 'Ricardo Vázquez'], ['1020', 'Miguel Ángel Castillo'], ['1021', 'Roberto Morales'], ['1022', 'Fernando Reyes'], ['1100', 'Sergio Cruz'], ['1101', 'Arturo Mendoza'], ['1102', 'Raúl Ortiz']]
+      .forEach(o => db.insertar('Operadores', { nomina: o[0], nombre: o[1] }));
+    // folios de ejemplo, creados en el pasado
+    const real = Date.now();
+    const en = h => st.off = -h * H;
+    const tok = u => nucleo.atender({ accion: 'login', usuario: u, clave: 'demo' }).datos.token;
+    const crear = (d, cat) => nucleo.atender({ accion: 'crear', datos: Object.assign({ categoria: cat, informo_coordinador: 'SI', riesgo: 'NO' }, d) }).datos.folio;
+    const acc = (u, f, tipo, x) => nucleo.atender(Object.assign({ accion: 'accion', token: tok(u), folio: f, tipo }, x || {}));
+    en(80); const a = crear({ nomina: '1001', nombre: 'Juan Martínez', unidad: 'U-512', planta: 'METALSA', descripcion: 'El aire acondicionado no enfría y huele a quemado al encenderlo.' }, 1);
+    en(79); acc('mbarron', a, 'aceptar'); acc('mbarron', a, 'iniciar');
+    en(50); const b = crear({ nomina: '1002', nombre: 'Pedro Gómez', unidad: 'U-208', planta: 'MOTORES NORTE', descripcion: 'Tarjeta de combustible rechazada en la estación de Derramadero.' }, 3);
+    en(30); const c = crear({ nomina: '1003', nombre: 'Luis Hernández', unidad: 'U-331', planta: 'BOCAR', descripcion: 'Los frenos rechinan fuerte y la unidad se jala a la derecha.', riesgo: 'SI' }, 2);
+    en(29); acc('vrebolloso', c, 'aceptar'); acc('vrebolloso', c, 'pedirInfo', { texto: 'Envía foto de las llantas delanteras y el kilometraje actual.' });
+    en(20); const d = crear({ nomina: '1004', nombre: 'María López', unidad: 'U-117', planta: 'METALSA', descripcion: 'La ruta 14 llega 10 min tarde porque el punto de reunión cambió.' }, 4);
+    en(19); acc('epulido', d, 'aceptar'); acc('epulido', d, 'iniciar');
+    en(6); acc('epulido', d, 'reportarSolucion', { texto: 'Se actualizó el punto de reunión en la ruta 14 y se avisó al coordinador.' });
+    en(3); const e = crear({ nomina: '1001', nombre: 'Juan Martínez', unidad: 'U-512', planta: 'METALSA', descripcion: 'Necesito cita con psicología por estrés en jornada nocturna.' }, 6);
+    st.off = 0; st.ses = {}; st.correos = []; nucleo.revisarTiempos();
+    guardar();
+  }
+  return {
+    atender: p => { const r = nucleo.atender(p); guardar(); return r; },
+    ahora: env.ahora,
+    adelantar: h => { st.off += h * H; nucleo.revisarTiempos(); guardar(); },
+    correos: () => st.correos,
+    reiniciar: () => { try { localStorage.removeItem(CLAVE); } catch (e) { } location.reload(); }
+  };
+}
+
+/* ---------------- navegación ---------------- */
+let vista = 'inicio';
+function ir(v) {
+  vista = v;
+  $$('.vista').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('.nav [data-ir]').forEach(b => b.classList.toggle('on', b.dataset.ir === v));
+  if (v === 'crear') iniciarCrear();
+  if (v === 'personal' && sesion) cargarBandeja();
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
+
+/* ---------------- catálogo ---------------- */
+let catalogo = null;
+async function cargarCatalogo() {
+  if (catalogo) return catalogo;
+  catalogo = await api({ accion: 'catalogo' });
+  $('#fPlanta').innerHTML = '<option value="">Elige la planta…</option>' + catalogo.plantas.map(p => `<option>${esc(p)}</option>`).join('');
+  $('#cats').innerHTML = catalogo.categorias.map(c => `<button type="button" class="cat" data-cat="${esc(c.id)}"><b>${esc(c.id)}. ${esc(c.categoria)}</b><span>Plazo de solución: ${esc(c.plazo_h)} h</span></button>`).join('');
+  return catalogo;
+}
+
+/* ---------------- CREAR ---------------- */
+const borrador = { informo_coordinador: '', categoria: '', riesgo: 'NO', fotos: [] };
+function paso(n) {
+  ['c1', 'c2', 'c3', 'c4'].forEach((id, i) => $('#' + id).classList.toggle('oculto', i + 1 !== n));
+  $$('#pasos i').forEach((x, i) => x.classList.toggle('on', i < n));
+  $('#pasos').classList.toggle('oculto', n === 4);
+  window.scrollTo(0, 0);
+}
+function iniciarCrear() {
+  cargarCatalogo().catch(e => toast(e.message, true));
+  if (!$('#c4').classList.contains('oculto')) return;
+  if (!borrador.informo_coordinador) paso(1);
+}
+function reiniciarCrear() {
+  Object.assign(borrador, { informo_coordinador: '', categoria: '', riesgo: 'NO', fotos: [] });
+  ['fDesc', 'fUnidad'].forEach(id => $('#' + id).value = '');
+  $$('[data-coord]').forEach(b => b.classList.remove('on')); $('#recoCoord').classList.add('oculto');
+  marcarRiesgo('NO'); pintarFotos(); paso(1);
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-coord]');
+  if (c) {
+    $$('[data-coord]').forEach(b => b.classList.toggle('on', b === c));
+    borrador.informo_coordinador = c.dataset.coord;
+    if (c.dataset.coord === 'SI') paso(2); else $('#recoCoord').classList.remove('oculto');
+  }
+  const k = e.target.closest('[data-cat]');
+  if (k) {
+    borrador.categoria = k.dataset.cat;
+    $$('[data-cat]').forEach(b => b.classList.toggle('on', b === k));
+    const cat = catalogo.categorias.find(x => String(x.id) === k.dataset.cat);
+    $('#t3').textContent = cat.categoria + ' · plazo ' + cat.plazo_h + ' h';
+    paso(3); $('#fNomina').focus();
+  }
+  const p = e.target.closest('[data-paso]'); if (p) paso(+p.dataset.paso);
+  const r = e.target.closest('[data-riesgo]'); if (r) marcarRiesgo(r.dataset.riesgo);
+});
+$('#seguirSin').addEventListener('click', () => paso(2));
+function marcarRiesgo(v) {
+  borrador.riesgo = v;
+  $$('[data-riesgo]').forEach(b => { b.classList.toggle('on', b.dataset.riesgo === v); b.classList.toggle('r', b.dataset.riesgo === 'SI'); });
+  $('#avisoRiesgo').classList.toggle('oculto', v !== 'SI');
+}
+/* nómina con sugerencias del HC */
+let HC = null;
+async function cargarHC() { if (!HC) HC = (await api({ accion: 'operadores' })).lista; return HC; }
+function autocompletar(input, alElegir) {
+  const box = document.createElement('div'); box.className = 'sug'; box.setAttribute('role', 'listbox');
+  input.parentNode.appendChild(box);
+  let ops = [], i = -1;
+  const pintar = () => {
+    box.innerHTML = ops.length ? ops.map((o, j) => `<button type="button" role="option" class="${j === i ? 'on' : ''}" data-j="${j}"><b>${esc(o[0])}</b><span>${esc(o[1])}</span></button>`).join('')
+      : (input.value.trim().length >= 2 && HC ? '<div class="nada">Sin coincidencias en la lista de personal</div>' : '');
+    box.classList.toggle('on', !!box.innerHTML && document.activeElement === input);
+  };
+  const elegir = o => { input.value = o[0]; ops = []; pintar(); box.classList.remove('on'); alElegir(o, true); };
+  input.addEventListener('input', async () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { ops = []; pintar(); alElegir(null, false); return; }
+    try { await cargarHC(); } catch (e) { return; }
+    ops = HC.filter(o => o[0].toLowerCase().startsWith(q) || (q.length >= 3 && o[1].toLowerCase().includes(q))).slice(0, 8);
+    i = -1; pintar();
+    alElegir(HC.find(o => o[0] === input.value.trim()) || null, false);
+  });
+  input.addEventListener('focus', () => { cargarHC().catch(() => { }); if (ops.length) pintar(); });
+  box.addEventListener('pointerdown', e => { const b = e.target.closest('[data-j]'); if (b) { e.preventDefault(); elegir(ops[+b.dataset.j]); } });
+  input.addEventListener('keydown', e => {
+    if (!ops.length) return;
+    if (e.key === 'ArrowDown') { i = Math.min(ops.length - 1, i + 1); pintar(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { i = Math.max(0, i - 1); pintar(); e.preventDefault(); }
+    else if (e.key === 'Enter' && (i >= 0 || ops.length === 1)) { e.preventDefault(); elegir(ops[Math.max(i, 0)]); }
+    else if (e.key === 'Escape') { ops = []; pintar(); }
+  });
+  input.addEventListener('blur', () => setTimeout(() => box.classList.remove('on'), 120));
+}
+autocompletar($('#fNomina'), (o, elegido) => {
+  const n = $('#fNombre'), msg = $('#hcMsg'), q = $('#fNomina').value.trim();
+  if (o) { n.value = o[1]; n.readOnly = true; msg.innerHTML = '<div class="ok-hc">✓ ' + esc(o[1]) + '</div>'; if (elegido) $('#fUnidad').focus(); }
+  else if (n.readOnly) { n.value = ''; msg.innerHTML = ''; }
+  if (!o && q.length >= 3 && HC && !HC.some(x => x[0].startsWith(q))) {
+    n.readOnly = false; msg.innerHTML = '<div class="no-hc">No encontramos esta nómina en la lista. Revisa el número; si es correcto, escribe tu nombre y avísale a tu coordinador.</div>';
+  }
+});
+
+/* fotos: se reducen en el navegador antes de enviarlas */
+function reducir(file, max) {
+  return new Promise((ok, mal) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', DEMO ? .6 : .78));
+    };
+    img.onerror = () => mal(new Error('No se pudo leer la imagen'));
+    img.src = url;
+  });
+}
+async function leerFotos(input, destino, limite) {
+  for (const f of [...input.files].slice(0, limite - destino.length)) {
+    try { destino.push(await reducir(f, DEMO ? 640 : 1280)); } catch (e) { toast(e.message, true); }
+  }
+  input.value = '';
+}
+function htmlFotos(arr, attr) { return arr.map((d, i) => `<figure><img src="${d}" alt="Foto ${i + 1}"><button type="button" ${attr}="${i}" aria-label="Quitar foto">×</button></figure>`).join(''); }
+function pintarFotos() { $('#prevFotos').innerHTML = htmlFotos(borrador.fotos, 'data-quita'); }
+$('#fFotos').addEventListener('change', async e => { await leerFotos(e.target, borrador.fotos, 3); pintarFotos(); });
+$('#prevFotos').addEventListener('click', e => { const b = e.target.closest('[data-quita]'); if (b) { borrador.fotos.splice(+b.dataset.quita, 1); pintarFotos(); } });
+const archivos = arr => arr.map(d => ({ datos: d, tipo: 'image/jpeg' }));
+
+function datosForm() {
+  const v = id => $('#' + id).value.trim();
+  const d = { nomina: v('fNomina'), nombre: v('fNombre'), unidad: v('fUnidad').toUpperCase(), planta: v('fPlanta'), descripcion: v('fDesc'),
+    categoria: borrador.categoria, riesgo: borrador.riesgo, informo_coordinador: borrador.informo_coordinador };
+  const faltan = [['fNomina', d.nomina], ['fNombre', d.nombre], ['fUnidad', d.unidad], ['fPlanta', d.planta], ['fDesc', d.descripcion]].filter(x => !x[1]);
+  if (faltan.length) { $('#' + faltan[0][0]).focus(); throw new Error('Completa los campos marcados'); }
+  return d;
+}
+$('#c3').addEventListener('submit', async e => {
+  e.preventDefault();
+  let d; try { d = datosForm(); } catch (x) { return toast(x.message, true); }
+  const btn = $('#enviar'); btn.disabled = true;
+  try {
+    const dup = (await api({ accion: 'buscarDuplicado', categoria: d.categoria, unidad: d.unidad })).duplicado;
+    if (dup) return preguntarDuplicado(dup, d);
+    await crearFolio(d, '');
+  } catch (x) { toast(x.message, true); } finally { btn.disabled = false; }
+});
+function preguntarDuplicado(dup, d) {
+  abrirModal(`<h2>Ya hay una solicitud abierta para la unidad ${esc(d.unidad)}</h2>
+  <div class="nota azu"><b>${esc(dup.folio)}</b> · ${esc(dup.estado_txt)} · ${fmt(dup.creado)}<br>${esc(dup.descripcion)}<br><small>Reportada por ${esc(dup.nombre)}</small></div>
+  <p>¿Es el mismo problema que quieres reportar?</p>
+  <div class="acciones"><button class="btn" type="button" id="dupMismo">Sí, agregar mi información a ${esc(dup.folio)}</button>
+  <button class="btn sec" type="button" id="dupOtro">No, es un problema distinto</button></div>`);
+  $('#dupMismo').onclick = async () => {
+    try {
+      await api({ accion: 'agregarInfo', folio: dup.folio, nomina: d.nomina, nombre: d.nombre, texto: d.descripcion, archivos: archivos(borrador.fotos) });
+      cerrarModal(); mostrarExito(dup.folio, 'Agregamos tu información al folio existente. Puedes verlo en "Mis reportes" con tu nómina.', 'Información agregada', d.nomina);
+    } catch (x) { toast(x.message, true); }
+  };
+  $('#dupOtro').onclick = async () => { try { cerrarModal(); await crearFolio(d, dup.folio); } catch (x) { toast(x.message, true); } };
+}
+async function crearFolio(d, relacionado) {
+  const r = await api({ accion: 'crear', datos: d, archivos: archivos(borrador.fotos), relacionado });
+  mostrarExito(r.folio, 'Plazo de solución: ' + r.plazo_h + ' h. Puedes ver cómo va en "Mis reportes" con tu nómina.' + (d.riesgo === 'SI' ? ' Se marcó como urgente para el responsable. Si alguien está en peligro, llama ya a tu coordinador.' : ''), 'Solicitud registrada', d.nomina);
+}
+let ultimo = null;
+function mostrarExito(folio, texto, titulo, nomina) {
+  ultimo = { folio, nomina };
+  $('#exFolio').textContent = folio; $('#exTxt').textContent = texto; $('#exTit').textContent = titulo; paso(4);
+  try { localStorage.setItem('sol_ultimo', JSON.stringify(ultimo)); } catch (e) { }
+}
+$('#exCopiar').addEventListener('click', async () => { try { await navigator.clipboard.writeText(ultimo.folio); toast('Folio copiado'); } catch (e) { toast('Anota tu folio: ' + ultimo.folio); } });
+$('#exVer').addEventListener('click', () => { $('#cNomina').value = ultimo.nomina; ir('consultar'); misReportes(); });
+$('#exOtra').addEventListener('click', reiniciarCrear);
+
+/* ---------------- CONSULTAR ---------------- */
+const PASOS = [['Registrado', ['PENDIENTE_ACEPTACION', 'SIN_RESPONSABLE']], ['Aceptado', ['ACEPTADO', 'INFO_REQUERIDA']], ['En proceso', ['EN_PROCESO', 'EN_ESPERA_EXTERNA']], ['Solución', ['PENDIENTE_CONFIRMACION']], ['Cerrado', ['CERRADO_CONFIRMADO', 'CERRADO_SIN_CONFIRMACION']]];
+function stepper(estado) {
+  const i = PASOS.findIndex(p => p[1].includes(estado));
+  return `<div class="stepper">${PASOS.map((p, j) => `<div class="${j <= i ? 'on' : ''}"><i></i>${p[0]}</div>`).join('')}</div>`;
+}
+function galeria(txt) {
+  const urls = String(txt || '').split('\n').filter(Boolean);
+  if (!urls.length) return '';
+  return `<div class="galeria">${urls.map((u, i) => {
+    const m = /\/d\/([^/]+)/.exec(u); const src = u.startsWith('data:') ? u : m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w320' : '';
+    return `<a href="${esc(u)}" target="_blank" rel="noopener">${src ? `<img src="${esc(src)}" alt="Evidencia ${i + 1}" loading="lazy">` : 'Ver archivo'}</a>`;
+  }).join('')}</div>`;
+}
+function plazoTxt(f) {
+  if (['CERRADO_CONFIRMADO', 'CERRADO_SIN_CONFIRMACION', 'PENDIENTE_CONFIRMACION'].includes(f.estado)) return f.estado === 'PENDIENTE_CONFIRMACION' ? 'Solución entregada' : 'Cerrado';
+  return (f.pausado ? 'En pausa · ' : '') + restante(f.limite_plazo, ahoraApp());
+}
+const extraOp = { fotos: [] };
+let consNomina = '', consFolio = '';
+async function misReportes() {
+  const nomina = $('#cNomina').value.trim();
+  if (!nomina) return toast('Escribe tu número de nómina', true);
+  consNomina = nomina; consFolio = '';
+  try {
+    const lst = (await api({ accion: 'misFolios', nomina })).folios;
+    const op = HC && HC.find(o => o[0] === nomina);
+    const pendientes = lst.filter(f => ['INFO_REQUERIDA', 'PENDIENTE_CONFIRMACION'].includes(f.estado)).length;
+    $('#resCons').innerHTML = `<div class="card" style="margin-top:16px">
+      <h2 style="margin:0">${esc(op ? op[1] : 'Nómina ' + nomina)}</h2>
+      <p class="sub" style="margin:0">${lst.length ? lst.length + (lst.length === 1 ? ' reporte' : ' reportes') + ' · ' + lst.filter(f => f.abierto).length + ' abiertos' : 'Todavía no tienes reportes.'}</p>
+      ${pendientes ? `<div class="nota azu"><b>${pendientes === 1 ? 'Un reporte necesita' : pendientes + ' reportes necesitan'} tu respuesta.</b> Ábrelo para contestar.</div>` : ''}
+      <div class="mis">${lst.map(f => `<button type="button" class="mi" data-mio="${esc(f.folio)}">
+        <span><span class="fo">${esc(f.folio)}</span> · <b>${esc(f.categoria)}</b> · ${esc(f.unidad)}</span><span class="pill e-${f.estado}">${esc(f.estado_txt)}</span>
+        ${f.estado === 'INFO_REQUERIDA' ? '<span class="tu">Te piden más información</span>' : f.estado === 'PENDIENTE_CONFIRMACION' ? '<span class="tu">Confirma si quedó resuelto</span>' : ''}
+        <small>${fmt(f.creado)} · ${esc(String(f.descripcion).slice(0, 90))}${String(f.descripcion).length > 90 ? '…' : ''}</small></button>`).join('')}</div></div>`;
+  } catch (e) { $('#resCons').innerHTML = ''; toast(e.message, true); }
+}
+async function consultar(folio) {
+  folio = folio || consFolio; consFolio = folio;
+  try { pintarConsulta((await api({ accion: 'consultar', folio, nomina: consNomina })).folio, consNomina); window.scrollTo(0, $('#resCons').offsetTop - 70); }
+  catch (e) { toast(e.message, true); }
+}
+$('#fCons').addEventListener('submit', e => { e.preventDefault(); misReportes(); });
+autocompletar($('#cNomina'), (o, elegido) => { if (o && elegido) misReportes(); });
+$('#resCons').addEventListener('click', e => {
+  const b = e.target.closest('[data-mio]'); if (b) consultar(b.dataset.mio);
+  if (e.target.closest('#volverMis')) misReportes();
+});
+function pintarConsulta(f, nomina) {
+  extraOp.fotos = [];
+  const pedido = [...f.historial].reverse().find(h => h.accion === 'Se solicita información al operador');
+  let accion = '';
+  if (f.estado === 'INFO_REQUERIDA') {
+    accion = `<div class="pnl" style="border-color:var(--morado)"><h3>El departamento necesita más información</h3>
+      <div class="nota azu">${esc(pedido ? pedido.detalle : '')}</div>
+      <label for="opTxt">Tu respuesta</label><textarea id="opTxt"></textarea>
+      <label class="subir"><input type="file" id="opFotos" accept="image/*" multiple>Agregar fotos</label><div class="fotos" id="opPrev"></div>
+      <div class="acciones"><button class="btn" type="button" id="opEnviar">Enviar información</button></div></div>`;
+  } else if (f.estado === 'PENDIENTE_CONFIRMACION') {
+    accion = `<div class="pnl" style="border-color:var(--teal)"><h3>¿Quedó resuelto tu problema?</h3>
+      <div class="nota ver"><b>Solución reportada:</b><br>${esc(f.solucion)}${galeria(f.evidencia_solucion)}</div>
+      <p class="sub" style="margin:0">${restante(f.limite_confirmacion, ahoraApp()).replace('Quedan', 'Tienes')} para responder. Si no respondes, el folio se cierra sin confirmación.</p>
+      <label for="opTxt">Comentario <span class="op">(obligatorio si no quedó resuelto)</span></label><textarea id="opTxt"></textarea>
+      <div class="acciones"><button class="btn" type="button" id="opSi">Sí, quedó resuelto</button><button class="btn rojo" type="button" id="opNo">No, sigue fallando</button></div></div>`;
+  } else if (f.estado !== 'CERRADO_CONFIRMADO' && f.estado !== 'CERRADO_SIN_CONFIRMACION') {
+    accion = `<details class="pnl"><summary style="cursor:pointer;font-weight:700">Agregar información o fotos</summary>
+      <label for="opTxt">Información adicional</label><textarea id="opTxt"></textarea>
+      <label class="subir"><input type="file" id="opFotos" accept="image/*" multiple>Agregar fotos</label><div class="fotos" id="opPrev"></div>
+      <div class="acciones"><button class="btn" type="button" id="opEnviar">Enviar</button></div></details>`;
+  }
+  $('#resCons').innerHTML = `<div class="card" style="margin-top:16px">
+    <button class="btn sec" type="button" id="volverMis" style="margin-bottom:14px">← Mis reportes</button>
+    <div class="cab"><div><h2 style="margin:0">${esc(f.folio)}</h2><div class="sub" style="margin:0">${esc(f.categoria)} · ${esc(f.unidad)} · ${esc(f.planta)}</div></div>
+    <span class="pill e-${f.estado}">${esc(f.estado_txt)}</span></div>
+    ${stepper(f.estado)}
+    <div class="datos"><div><small>Responsable</small><b>${esc(f.responsable || 'Asignando…')}</b></div>
+    <div><small>Plazo de solución (${esc(f.plazo_h)} h)</small><b>${esc(plazoTxt(f))}</b></div>
+    <div><small>Última actualización</small><b>${fmt(f.actualizado)}</b></div></div>
+    <p style="margin:0"><b>Tu reporte:</b> ${esc(f.descripcion)}</p>${galeria(f.evidencia)}
+    ${accion}
+    <h3 style="margin-top:20px">Seguimiento</h3>
+    <ul class="linea">${[...f.historial].reverse().map(h => `<li><time>${fmt(h.fecha)}</time><b>${esc(h.accion)}</b><span>${esc(h.detalle)}</span></li>`).join('')}</ul></div>`;
+  const inp = $('#opFotos');
+  if (inp) inp.addEventListener('change', async () => { await leerFotos(inp, extraOp.fotos, 3); $('#opPrev').innerHTML = htmlFotos(extraOp.fotos, 'data-quitaop'); });
+  const prev = $('#opPrev');
+  if (prev) prev.addEventListener('click', e => { const b = e.target.closest('[data-quitaop]'); if (b) { extraOp.fotos.splice(+b.dataset.quitaop, 1); prev.innerHTML = htmlFotos(extraOp.fotos, 'data-quitaop'); } });
+  const enviar = $('#opEnviar');
+  if (enviar) enviar.onclick = () => opAccion(async () => {
+    await api({ accion: 'agregarInfo', folio: f.folio, nomina, nombre: f.nombre, texto: $('#opTxt').value, archivos: archivos(extraOp.fotos) });
+    toast('Información enviada');
+  });
+  if ($('#opSi')) $('#opSi').onclick = () => opAccion(async () => { await api({ accion: 'confirmar', folio: f.folio, nomina, resuelto: true, comentario: $('#opTxt').value }); toast('Gracias, el folio quedó cerrado'); });
+  if ($('#opNo')) $('#opNo').onclick = () => opAccion(async () => { await api({ accion: 'confirmar', folio: f.folio, nomina, resuelto: false, comentario: $('#opTxt').value }); toast('Reabrimos tu folio y avisamos al responsable'); });
+}
+async function opAccion(fn) {
+  $$('#resCons button').forEach(b => b.disabled = true);
+  try { await fn(); await consultar(); } catch (e) { toast(e.message, true); $$('#resCons button').forEach(b => b.disabled = false); }
+}
+
+/* ---------------- PERSONAL ---------------- */
+let sesion = null, bandeja = { folios: [], usuarios: [] }, filtroChip = 'abiertos', tab = 'bandeja', timerBandeja = null;
+try { sesion = JSON.parse(sessionStorage.getItem('sol_sesion')); } catch (e) { }
+function guardarSesion() { try { sesion ? sessionStorage.setItem('sol_sesion', JSON.stringify(sesion)) : sessionStorage.removeItem('sol_sesion'); } catch (e) { } }
+function cerrarSesion() { sesion = null; guardarSesion(); clearInterval(timerBandeja); pintarPanel(); cerrarModal(); }
+function pintarPanel() {
+  $('#fLogin').classList.toggle('oculto', !!sesion); $('#panel').classList.toggle('oculto', !sesion);
+  if (!sesion) return;
+  const u = sesion.usuario, kpi = ['ADMIN', 'RH', 'GERENTE'].includes(u.rol);
+  $('#pHola').textContent = 'Hola, ' + String(u.nombre || u.usuario).split(' (')[0];
+  $('#pRol').textContent = ({ ADMIN: 'Administrador', RH: 'Recursos Humanos', GERENTE: 'Gerente', RESPONSABLE: 'Responsable' }[u.rol] || u.rol) + (u.departamentos && u.departamentos !== '*' ? ' · ' + u.departamentos : '');
+  $('#pTabs').innerHTML = kpi ? `<button type="button" data-tab="bandeja" class="${tab === 'bandeja' ? 'on' : ''}" style="background:#fff;color:var(--ink);border-color:var(--line)">Bandeja</button><button type="button" data-tab="kpi" class="${tab === 'kpi' ? 'on' : ''}" style="background:#fff;color:var(--ink);border-color:var(--line)">Indicadores</button>` : '';
+  $$('#pTabs button').forEach(b => { if (b.classList.contains('on')) { b.style.background = 'var(--verde)'; b.style.color = '#fff'; } });
+  $('#tabBandeja').classList.toggle('oculto', tab !== 'bandeja'); $('#tabKpi').classList.toggle('oculto', tab !== 'kpi');
+}
+$('#pTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; pintarPanel(); tab === 'kpi' ? cargarKpi() : cargarBandeja(); });
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    sesion = await api({ accion: 'login', usuario: $('#lUsuario').value.trim(), clave: $('#lClave').value });
+    guardarSesion(); $('#lClave').value = ''; tab = 'bandeja'; pintarPanel(); cargarBandeja();
+  } catch (x) { toast(x.message, true); }
+});
+$('#pSalir').addEventListener('click', cerrarSesion);
+$('#bRef').addEventListener('click', () => cargarBandeja());
+async function cargarBandeja(silencio) {
+  pintarPanel(); if (!sesion) return;
+  clearInterval(timerBandeja); timerBandeja = setInterval(() => { if (vista === 'personal' && tab === 'bandeja' && !$('#modal').classList.contains('on')) cargarBandeja(true); }, 60000);
+  try { bandeja = await api({ accion: 'bandeja', token: sesion.token }); pintarBandeja(); }
+  catch (e) { if (!silencio) toast(e.message, true); }
+}
+const CHIPS = [
+  ['mias', 'Por aceptar (míos)', f => f.estado === 'PENDIENTE_ACEPTACION' && f.responsable === sesion.usuario.usuario, true],
+  ['abiertos', 'Abiertos', f => f.abierto],
+  ['sinresp', 'Sin responsable', f => f.estado === 'SIN_RESPONSABLE', true],
+  ['vencidos', 'Vencidos', f => f.abierto && f.vencido === 'SI', true],
+  ['criticos', 'Críticos', f => f.abierto && f.critico === 'SI', true],
+  ['riesgo', 'Riesgo de seguridad', f => f.abierto && f.riesgo === 'SI', true],
+  ['todos', 'Todos', () => true]
+];
+function pintarBandeja() {
+  const F = bandeja.folios;
+  $('#chips').innerHTML = CHIPS.map(c => { const n = F.filter(c[2]).length; return `<button type="button" class="chip ${filtroChip === c[0] ? 'on' : ''} ${c[3] && n ? 'alerta' : ''}" data-chip="${c[0]}"><b>${n}</b><span>${c[1]}</span></button>`; }).join('');
+  const est = $('#bEstado').value, dep = $('#bDep').value;
+  $('#bEstado').innerHTML = '<option value="">Todos</option>' + Object.keys(ESTADOS).map(k => `<option value="${k}" ${k === est ? 'selected' : ''}>${ESTADOS[k]}</option>`).join('');
+  const deps = [...new Set(F.map(f => f.departamento))].sort();
+  $('#bDep').innerHTML = '<option value="">Todos</option>' + deps.map(d => `<option ${d === dep ? 'selected' : ''}>${esc(d)}</option>`).join('');
+  const q = $('#bQ').value.trim().toLowerCase(), chip = CHIPS.find(c => c[0] === filtroChip), t = ahoraApp();
+  const lst = F.filter(chip[2]).filter(f => (!est || f.estado === est) && (!dep || f.departamento === dep) &&
+    (!q || [f.folio, f.unidad, f.nombre, f.nomina, f.planta, f.descripcion, f.responsable_nombre].join(' ').toLowerCase().includes(q)));
+  $('#lista').innerHTML = lst.length ? lst.map(f => `<button type="button" class="it" data-folio="${esc(f.folio)}">
+    <div><span class="fo">${esc(f.folio)}</span><small>${fmt(f.creado)}</small></div>
+    <div><b>${esc(f.categoria)}</b> · ${esc(f.unidad)}${f.riesgo === 'SI' ? '<span class="flag f-ries">Riesgo</span>' : ''}${f.abierto && f.vencido === 'SI' ? '<span class="flag f-venc">Vencido</span>' : ''}${f.critico === 'SI' && f.abierto ? '<span class="flag f-crit">Crítico</span>' : ''}<small>${esc(f.nombre)} · ${esc(f.planta)}</small></div>
+    <div class="c3"><small>Responsable</small>${esc(f.responsable_nombre || '—')}</div>
+    <div><span class="pill e-${f.estado}">${esc(f.estado_txt)}</span></div>
+    <div class="pl">${f.abierto ? (f.pausado ? '<span class="flag f-pau">En pausa</span><br>' : '') + esc(f.estado === 'PENDIENTE_CONFIRMACION' ? 'Esperando operador' : restante(f.limite_plazo, t)) : 'Cerrado ' + fmt(f.cerrado_en)}</div>
+  </button>`).join('') : '<div class="vacio card">No hay folios con este filtro.</div>';
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (b) { filtroChip = b.dataset.chip; pintarBandeja(); } });
+['bQ', 'bEstado', 'bDep'].forEach(id => $('#' + id).addEventListener('input', pintarBandeja));
+$('#lista').addEventListener('click', e => { const b = e.target.closest('[data-folio]'); if (b) abrirDetalle(b.dataset.folio); });
+
+/* detalle del folio para el personal */
+const extraPer = { fotos: [] };
+async function abrirDetalle(folio) {
+  try { const f = (await api({ accion: 'detalle', token: sesion.token, folio })).folio; pintarDetalle(f); }
+  catch (e) { toast(e.message, true); }
+}
+function pnl(titulo, cuerpo, color) { return `<div class="pnl"${color ? ` style="border-color:${color}"` : ''}><h3>${titulo}</h3>${cuerpo}</div>`; }
+function pintarDetalle(f) {
+  extraPer.fotos = [];
+  const u = sesion.usuario, yo = f.responsable === u.usuario, ger = u.rol === 'ADMIN' || u.rol === 'GERENTE', puede = yo || ger, t = ahoraApp();
+  const opcionesUs = bandeja.usuarios.filter(x => x.rol !== 'ADMIN').map(x => `<option value="${esc(x.usuario)}" ${x.usuario === f.responsable ? 'selected' : ''}>${esc(x.nombre)} · ${esc(x.departamentos || x.rol)}</option>`).join('');
+  let a = '';
+  if (f.riesgo === 'SI' && f.abierto) a += `<div class="nota roj"><b>Riesgo de seguridad inmediato.</b> Operaciones/Gerencia ya recibieron el aviso urgente.</div>`;
+  if (f.estado === 'PENDIENTE_ACEPTACION' && (yo || u.rol === 'ADMIN'))
+    a += bandeja.escalamiento
+      ? pnl('¿Aceptas hacerte cargo?', `<p class="sub" style="margin:0">${esc(restante(f.limite_aceptacion, t).replace('Quedan', 'Te quedan'))} para aceptar; después pasa ${f.etapa === 'FIJO' ? 'al suplente' : 'al gerente'}.</p>
+      <label for="dTxt">Motivo <span class="op">(solo si no aceptas)</span></label><input type="text" id="dTxt">
+      <div class="acciones"><button class="btn" data-a="aceptar">Aceptar</button><button class="btn sec" data-a="rechazar">No acepto</button></div>`, 'var(--ambar)')
+      : pnl('Reporte nuevo', `<p class="sub" style="margin:0">Acéptalo para empezar a atenderlo. El plazo de ${esc(f.plazo_h)} h ya está corriendo.</p>
+      <div class="acciones"><button class="btn" data-a="aceptar">Aceptar</button></div>`, 'var(--ambar)');
+  if (f.estado === 'ACEPTADO' && puede)
+    a += pnl('Revisa la información', `<p class="sub" style="margin:0">¿Es suficiente para atender la solicitud?</p>
+      <label for="dTxt">Qué información necesitas <span class="op">(si falta algo)</span></label><textarea id="dTxt"></textarea>
+      <div class="acciones"><button class="btn" data-a="iniciar">Es suficiente: iniciar atención</button><button class="btn sec" data-a="pedirInfo">Pedir información al operador</button></div>`, 'var(--azul)');
+  if (f.estado === 'EN_PROCESO' && puede)
+    a += pnl('Atención en curso', `<label for="dTxt">Solución aplicada / motivo / información requerida</label><textarea id="dTxt"></textarea>
+      <label class="subir"><input type="file" id="dFotos" accept="image/*" multiple>Evidencia de la solución</label><div class="fotos" id="dPrev"></div>
+      <label for="dFecha">Fecha de seguimiento <span class="op">(solo para apoyo externo)</span></label><input type="date" id="dFecha">
+      <div class="acciones"><button class="btn" data-a="reportarSolucion">Reportar solución</button><button class="btn sec" data-a="esperaExterna">Requiere apoyo externo</button><button class="btn sec" data-a="pedirInfo">Pedir información</button></div>`, 'var(--verde2)');
+  if (f.estado === 'EN_ESPERA_EXTERNA' && puede)
+    a += pnl('En espera externa · plazo en pausa', `<p style="margin:0">${esc(f.motivo_espera)} · seguimiento ${fmt(f.fecha_seguimiento)}</p>
+      <label for="dTxt">Comentario <span class="op">(opcional)</span></label><input type="text" id="dTxt">
+      <div class="acciones"><button class="btn" data-a="reanudar">Apoyo recibido: reanudar</button></div>`);
+  if (f.estado === 'INFO_REQUERIDA') a += `<div class="nota azu">Esperando información del operador. El plazo está en pausa.</div>`;
+  if (f.estado === 'PENDIENTE_CONFIRMACION') a += `<div class="nota ver"><b>Esperando al operador.</b> ${esc(restante(f.limite_confirmacion, t))} para confirmar; si no responde se cierra sin confirmación.</div>`;
+  if (f.vencido === 'SI' && f.abierto && ger && !f.justificacion)
+    a += pnl('<span class="flag f-venc">Plazo vencido</span> Justificación del gerente', `<label for="gJus">Justificación del incumplimiento</label><textarea id="gJus"></textarea>
+      <label for="gAcc">Acción correctiva</label><input type="text" id="gAcc">
+      <div class="acciones"><button class="btn rojo" data-a="justificar">Guardar justificación</button></div>`, 'var(--rojo)');
+  if (f.critico === 'SI' && f.abierto && ger && !f.plan_critico)
+    a += pnl('<span class="flag f-crit">Caso crítico</span> Plan de solución', `<p class="sub" style="margin:0">Lleva ${esc(f.reaperturas)} reaperturas.</p><label for="gPlan">Plan</label><textarea id="gPlan"></textarea>
+      <div class="acciones"><button class="btn rojo" data-a="planCritico">Guardar plan</button></div>`, '#7b1d1d');
+  if (ger && f.abierto && f.estado !== 'PENDIENTE_CONFIRMACION')
+    a += pnl(f.estado === 'SIN_RESPONSABLE' ? 'Designa un responsable alternativo' : 'Reasignar responsable', `<label for="gUs">Responsable</label><select id="gUs">${opcionesUs}</select>
+      <div class="acciones"><button class="btn ${f.estado === 'SIN_RESPONSABLE' ? '' : 'sec'}" data-a="designar">${f.estado === 'SIN_RESPONSABLE' ? 'Designar' : 'Reasignar'}</button></div>`, f.estado === 'SIN_RESPONSABLE' ? 'var(--rojo)' : '');
+  const extra = [];
+  if (f.abierto && f.riesgo !== 'SI') extra.push('<button class="btn sec" data-a="marcarRiesgo">Marcar riesgo de seguridad</button>');
+  a += `<details class="pnl"><summary style="cursor:pointer;font-weight:700">Nota interna</summary><label for="nTxt">Nota (no la ve el operador)</label><textarea id="nTxt"></textarea>
+    <div class="acciones"><button class="btn sec" data-a="nota">Guardar nota</button>${extra.join('')}</div></details>`;
+  const info = [['Operador', f.nombre + ' · ' + f.nomina], ['Unidad / planta', f.unidad + ' · ' + f.planta], ['Departamento', f.departamento],
+    ['Responsable', (f.responsable_nombre || 'Sin asignar') + (f.etapa ? ' · ' + ({ FIJO: 'fijo', SUPLENTE: 'suplente', ALTERNO: 'designado', GERENTE: 'gerente designa' }[f.etapa] || f.etapa) : '')],
+    ['Gerente', f.gerente_nombre || '—'], ['Plazo (' + f.plazo_h + ' h)', plazoTxt(f)], ['Creado', fmt(f.creado)], ['Aceptado', fmt(f.aceptado_en)],
+    ['Informó a coordinador', f.informo_coordinador], ['Reaperturas', f.reaperturas || 0]];
+  if (f.relacionado) info.push(['Relacionado con', f.relacionado]);
+  if (f.correo_operador) info.push(['Correo del operador', f.correo_operador]);
+  abrirModal(`<div class="cab" style="padding-right:44px"><div><h2 style="margin:0">${esc(f.folio)} · ${esc(f.categoria)}</h2><div class="sub" style="margin:0">${esc(f.descripcion)}</div></div><span class="pill e-${f.estado}">${esc(f.estado_txt)}</span></div>
+    ${stepper(f.estado)}
+    <div class="datos">${info.map(i => `<div><small>${esc(i[0])}</small><b>${esc(i[1])}</b></div>`).join('')}</div>
+    ${galeria(f.evidencia)}
+    ${f.solucion ? `<div class="nota ver"><b>Solución:</b> ${esc(f.solucion)}${galeria(f.evidencia_solucion)}</div>` : ''}
+    ${f.justificacion ? `<div class="nota amb"><b>Justificación:</b> ${esc(f.justificacion)}<br><b>Acción correctiva:</b> ${esc(f.accion_correctiva)}</div>` : ''}
+    ${f.plan_critico ? `<div class="nota roj"><b>Plan (caso crítico):</b> ${esc(f.plan_critico)}</div>` : ''}
+    ${a}
+    <h3 style="margin-top:20px">Historial</h3>
+    <ul class="linea">${[...f.historial].reverse().map(h => `<li><time>${fmt(h.fecha)} · ${esc(h.actor)}</time><b>${esc(h.accion)}</b><span>${esc(h.detalle)}</span></li>`).join('')}</ul>`);
+  const inp = $('#dFotos');
+  if (inp) inp.addEventListener('change', async () => { await leerFotos(inp, extraPer.fotos, 4); $('#dPrev').innerHTML = htmlFotos(extraPer.fotos, 'data-quitap'); });
+  if ($('#dPrev')) $('#dPrev').addEventListener('click', e => { const b = e.target.closest('[data-quitap]'); if (b) { extraPer.fotos.splice(+b.dataset.quitap, 1); $('#dPrev').innerHTML = htmlFotos(extraPer.fotos, 'data-quitap'); } });
+  $$('#mCuerpo [data-a]').forEach(b => b.addEventListener('click', () => accionPersonal(f, b.dataset.a, b)));
+}
+async function accionPersonal(f, tipo, btn) {
+  const v = id => { const x = $('#' + id); return x ? x.value.trim() : ''; };
+  const p = { accion: 'accion', token: sesion.token, folio: f.folio, tipo, texto: tipo === 'nota' ? v('nTxt') : v('dTxt') };
+  if (tipo === 'esperaExterna') { const d = v('dFecha'); if (!d) return toast('Elige la fecha de seguimiento', true); p.fecha = new Date(d + 'T09:00:00').getTime(); }
+  if (tipo === 'reportarSolucion') p.archivos = archivos(extraPer.fotos);
+  if (tipo === 'justificar') { p.texto = v('gJus'); p.correctiva = v('gAcc'); }
+  if (tipo === 'planCritico') p.texto = v('gPlan');
+  if (tipo === 'designar') p.usuario = v('gUs');
+  btn.disabled = true;
+  try {
+    const r = await api(p);
+    toast('Listo: ' + r.folio.estado_txt);
+    pintarDetalle(r.folio);
+    bandeja = await api({ accion: 'bandeja', token: sesion.token }); pintarBandeja();
+  } catch (e) { toast(e.message, true); btn.disabled = false; }
+}
+
+/* indicadores */
+function rango(v) {
+  const n = new Date(ahoraApp());
+  if (v === 'mes') return [new Date(n.getFullYear(), n.getMonth(), 1).getTime(), 9e15];
+  if (v === 'ant') return [new Date(n.getFullYear(), n.getMonth() - 1, 1).getTime(), new Date(n.getFullYear(), n.getMonth(), 1).getTime()];
+  if (v === '90') return [n.getTime() - 90 * 24 * H, 9e15];
+  return [0, 9e15];
+}
+$('#kRango').addEventListener('change', cargarKpi);
+async function cargarKpi() {
+  const [desde, hasta] = rango($('#kRango').value);
+  try {
+    const k = await api({ accion: 'indicadores', token: sesion.token, desde, hasta });
+    const r = k.resumen, pct = v => v == null ? '—' : v + ' %';
+    const cls = v => v == null ? '' : v >= 90 ? '' : v >= 75 ? 'bajo' : 'malo';
+    const maxE = Math.max(1, ...Object.values(k.estados));
+    $('#kpiCont').innerHTML = !r.total ? '<div class="vacio card">No hay folios en este periodo.</div>' : `
+      <div class="kpis">
+        <div class="kpi prin"><b>${pct(r.pct_en_plazo)}</b><span>Soluciones dentro del plazo</span></div>
+        <div class="kpi"><b>${r.total}</b><span>Folios creados</span></div>
+        <div class="kpi"><b>${r.abiertos}</b><span>Abiertos</span></div>
+        <div class="kpi ${r.vencidos_abiertos ? 'mal' : ''}"><b>${r.vencidos_abiertos}</b><span>Abiertos con plazo vencido</span></div>
+        <div class="kpi ${r.criticos ? 'mal' : ''}"><b>${r.criticos}</b><span>Casos críticos</span></div>
+        <div class="kpi"><b>${r.riesgo}</b><span>Con riesgo de seguridad</span></div>
+        <div class="kpi"><b>${r.confirmados}</b><span>Cerrados confirmados</span></div>
+        <div class="kpi"><b>${r.sin_confirmacion}</b><span>Cerrados sin confirmación</span></div>
+      </div>
+      <div class="card" style="margin-bottom:16px"><h2>Por departamento</h2><div class="scroll"><table>
+        <thead><tr><th>Departamento</th><th class="n">Folios</th><th class="n">Abiertos</th><th>En plazo</th><th class="n">Vencidos</th><th class="n">Reaperturas</th><th class="n">Sin confirmar</th><th class="n">Aceptación prom.</th></tr></thead>
+        <tbody>${k.departamentos.map(d => `<tr><td><b>${esc(d.departamento)}</b></td><td class="n">${d.total}</td><td class="n">${d.abiertos}</td>
+          <td><div style="display:flex;gap:8px;align-items:center"><div class="barra ${cls(d.pct_en_plazo)}" style="flex:1"><i style="width:${d.pct_en_plazo || 0}%"></i></div><span class="n" style="min-width:42px;text-align:right">${pct(d.pct_en_plazo)}</span></div></td>
+          <td class="n">${d.vencidos}</td><td class="n">${d.reaperturas}</td><td class="n">${d.sin_confirmacion}</td><td class="n">${d.prom_aceptacion_h == null ? '—' : d.prom_aceptacion_h + ' h'}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="card"><h2>Folios por estado</h2><div class="estados">${Object.keys(ESTADOS).filter(e => k.estados[e]).map(e => `<div><span class="pill e-${e}" style="justify-self:start">${ESTADOS[e]}</span><div class="barra"><i style="width:${k.estados[e] * 100 / maxE}%"></i></div><b class="n">${k.estados[e]}</b></div>`).join('')}</div></div>`;
+  } catch (e) { toast(e.message, true); }
+}
+
+/* modal */
+function abrirModal(html) { $('#mCuerpo').innerHTML = html; $('#modal').classList.add('on'); document.body.style.overflow = 'hidden'; }
+function cerrarModal() { $('#modal').classList.remove('on'); document.body.style.overflow = ''; }
+$('#mX').addEventListener('click', cerrarModal);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') cerrarModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+/* demo: barra de herramientas */
+if (DEMO) {
+  $('#demo').classList.remove('oculto');
+  const reloj = () => { $('#relojDemo').textContent = 'Reloj: ' + new Date(demo.ahora()).toLocaleString('es-MX', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); $('#nCorreos').textContent = demo.correos().length; };
+  reloj(); setInterval(reloj, 30000);
+  $$('[data-adelanta]').forEach(b => b.addEventListener('click', () => {
+    demo.adelantar(+b.dataset.adelanta); reloj(); toast('Reloj adelantado ' + b.dataset.adelanta + ' h: se revisaron plazos y escalamientos');
+    if (vista === 'personal' && sesion) tab === 'kpi' ? cargarKpi() : cargarBandeja();
+    if (vista === 'consultar' && $('#resCons').innerHTML) consFolio ? consultar() : misReportes();
+  }));
+  $('#dReset').addEventListener('click', () => demo.reiniciar());
+  $('#dUsuarios').addEventListener('click', () => abrirModal(`<h2>Usuarios de prueba</h2><p class="sub">Contraseña de todos: <b>demo</b></p>
+    <div class="scroll"><table><thead><tr><th>Usuario</th><th>Nombre</th><th>Área</th></tr></thead><tbody>
+    ${[['admin', 'Administrador', 'Todo']].concat(USUARIOS_BASE.map(u => [u[0], u[1], u[4]]))
+      .map(u => `<tr><td><b>${u[0]}</b></td><td>${esc(u[1])}</td><td>${esc(u[2])}</td></tr>`).join('')}</tbody></table></div>
+    <h3 style="margin-top:16px">Operadores de prueba</h3><p style="margin:0">Escribe 10 en el campo de nómina para ver sugerencias (1001 a 1102). Juan Martínez (1001) ya tiene reportes.</p>`));
+  $('#dCorreos').addEventListener('click', () => {
+    const c = demo.correos();
+    abrirModal(`<h2>Correos que habría enviado el sistema</h2><p class="sub">En el sistema real se envían con tu cuenta de Google.</p>
+      ${c.length ? c.map(m => `<div class="correo"><div class="meta">${fmt(m.fecha)} · para ${esc(m.para)}</div><b>${esc(m.asunto)}</b></div>`).join('') : '<p>Aún no hay correos.</p>'}`);
+  });
+}
+
+/* arranque: parámetros ?folio= ?unidad= ?planta= (sirven para códigos QR) */
+const qs = new URLSearchParams(location.search);
+if (qs.get('unidad')) $('#fUnidad').value = qs.get('unidad');
+cargarCatalogo().then(() => { if (qs.get('planta')) $('#fPlanta').value = qs.get('planta'); }).catch(e => toast(e.message, true));
+if (qs.get('folio')) { ir('consultar'); try { const u = JSON.parse(localStorage.getItem('sol_ultimo')); if (u && u.nomina) { $('#cNomina').value = u.nomina; consNomina = u.nomina; consultar(qs.get('folio')); } } catch (e) { } }
+else if (qs.get('unidad')) ir('crear');
+else if (qs.get('panel') !== null) ir('personal');
+pintarPanel();
+}
+</script>
+</body>
+</html>
